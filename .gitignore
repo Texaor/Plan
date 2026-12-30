@@ -1,0 +1,6 @@
+*.json
+*.txt
+*.docx
+*.zip
+*.env
+.DS_Store
