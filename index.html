@@ -98,6 +98,90 @@ dialog{max-height:90dvh;overflow:auto}.clock .btn{white-space:normal}.clock .fle
 
 
 .manual{padding-left:20px;margin:0}.manual li+li{margin-top:7px}.duplicate input{accent-color:var(--green)}
+
+/* Touch navigation and progress */
+body{padding-bottom:env(safe-area-inset-bottom)}
+header{padding-top:env(safe-area-inset-top)}
+nav .brand,.textbtn,.tab{min-height:44px}
+.week{margin-bottom:10px}
+.day .meter{width:58%;height:3px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 2px}
+.day.sel .meter{background:#09193135}
+.meter span{display:block;height:100%;background:var(--green);border-radius:4px}
+.sel .meter span{background:#112a55}
+.day.complete:not(.sel) b{color:var(--green)}
+.fast{display:flex;gap:10px;margin:0 0 16px}
+.fast button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;min-height:44px;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px}
+.fast svg{color:var(--green);width:17px}
+.fast button:hover{background:var(--mint);color:var(--green)}
+.fast button:last-child{margin-left:auto}
+.check{position:relative}
+.check:after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.panel,.week,.hero{scroll-margin-top:15px}
+.panel>.row.compactHeader:first-child{margin-bottom:3px}
+.task .minutes{color:var(--green);font-size:12px;margin-top:4px}
+.task .info>.btn{min-height:44px}
+#notice{bottom:calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 8px 30px #0003;border:1px solid #99c8fe44}
+#notice button{color:#a9f3ff;margin-left:12px;min-height:44px;padding:0 5px}
+#notice:has(button){padding:0 10px 0 16px}
+dialog h2.modalTitle{margin:0;line-height:1.3}
+dialog .form .optionLine{display:flex;align-items:center;gap:10px;background:var(--field);padding:12px;border-radius:12px;cursor:pointer}
+.optionLine input{width:21px;height:21px;accent-color:var(--green)}
+.archive{font-size:14px}
+.archive .detail{display:flex;align-items:center;gap:14px;text-align:left}
+.archive .detail span{flex:1;min-width:0}
+.archive small,.shownote{white-space:pre-wrap;overflow-wrap:anywhere}
+.archive .detail svg{color:var(--green)}
+#found{max-height:43dvh;overflow:auto;overscroll-behavior:contain}
+.archive .detail small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.weekTotal{font-size:14px;color:var(--sub);font-weight:500}
+.clock b{font-size:19px}
+.clock.paused{border:1px dashed var(--accent)}
+.form .errorMsg:empty{display:none}
+.form .errorMsg{background:var(--field);padding:10px;border-left:3px solid #dc715e}
+[aria-invalid=true]{border-color:#dc715e}
+@media(max-width:760px){
+ .fast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ .fast button{padding:0 4px;font-size:13px;gap:5px;width:100%}
+ .fast svg{width:16px}
+ .week{gap:4px;margin:12px 0 8px}
+ .week>.ico{position:relative;width:24px}
+ .week>.ico:before{content:"";position:absolute;inset:-6px -2px}
+ .day{padding:6px 0 5px}
+ .day b{font-size:17px}
+ .panel.log{gap:13px}
+ .stack,.grid{gap:12px}
+ .item{min-height:74px;padding:7px 4px 7px 0}
+ .open{min-height:55px}
+ .task .info{padding:13px}
+ .appLinks .btn,.clock .btn,.energy button,dialog .btn,.mobdays button{min-height:44px}
+ .toolbar h2{font-size:18px}
+ .toolbar{gap:12px}
+ .toolbar .flex{width:100%;justify-content:space-between}
+ .clock .flex{width:100%}
+ .clock .flex button{flex:1;padding-inline:7px;font-size:13px}
+ .clock>div:first-child{width:100%;display:flex;justify-content:space-between;align-items:center}
+ .clock{padding:12px}
+ .navtools .ico{width:38px;min-height:44px}
+ .stat{padding:11px}.number{font-size:25px}
+ dialog{padding:18px;max-height:85dvh}
+ .hero .jump{min-height:42px}
+}
+@media(max-width:360px){.fast button{font-size:12px}.fast button svg{display:none}.navtools .ico{width:33px}.day small{font-size:11px}}
+
+.minutes[hidden]{display:none}
+.archive form input{flex:1;min-width:0}
+.archive form .btn{white-space:nowrap;flex-shrink:0}
+.archive .row{gap:7px}
+#found .detail:first-child{padding-top:0}
+@media(max-width:360px){.archive form .btn{padding-inline:8px}.archive input[type=date]{padding-inline:4px}.clock small{font-size:12px}}
+
+.datebox{display:flex;align-items:center;gap:8px;min-width:0;background:var(--field);padding:9px 11px;min-height:44px;border-radius:11px;border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.datebox:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.datebox svg{color:var(--green);width:18px}
+.archive .datebox{flex:1}
+body:has(dialog[open]) #notice{visibility:hidden}
+@media(max-width:380px){.archive .datebox{padding-inline:5px;justify-content:center;font-size:14px}.archive .datebox svg{display:none}}
+@media(pointer:fine){.datebox:has(input:focus-visible) input{opacity:1;background:var(--field);padding:0 6px}.datebox:has(input:focus-visible) input::-webkit-calendar-picker-indicator{position:static;width:auto;height:auto}}
 </style></head>
 <body>
 <header><nav class="wrap" id="nav"></nav></header>
@@ -221,11 +305,11 @@ function advance(skip){
 function mobilityPlanned(k){return D(k).stretchPlan??(k>=data.settings.stretchFrom&&[0,2,4].includes(day(k)))}
 function mobilityWeek(){
  let a=week(sel);
- return '<section class="panel"><div class="row"><h3>Bevegelighet</h3><small>'+a.filter(k=>checked(k,'mob')).length+' økter denne uken</small></div><small>Trykk for å velge tøydager denne uken. Fullførte økter beholdes.</small><div class="mobdays">'+a.map((k,i)=>'<button aria-label="'+days[i]+' '+pretty(k)+'" aria-pressed="'+mobilityPlanned(k)+'" data-act="mobday" data-arg="'+k+'" '+(checked(k,'mob')?'disabled':'')+'>'+days[i].slice(0,3)+(checked(k,'mob')?' ✓':'')+'</button>').join('')+'</div>'+(!mobilityPlanned(sel)?button('addMob','Legg til på valgt dag','textbtn','add'):'')+'</section>'
+ return '<section class="panel"><div class="row"><h3>Bevegelighet</h3><small>'+sessionCount(a.filter(k=>checked(k,'mob')).length)+' denne uken</small></div><small>Trykk for å velge tøydager denne uken. Fullførte økter beholdes.</small><div class="mobdays">'+a.map((k,i)=>'<button aria-label="'+days[i]+' '+pretty(k)+'" aria-pressed="'+mobilityPlanned(k)+'" data-act="mobday" data-arg="'+k+'" '+(checked(k,'mob')?'disabled':'')+'>'+days[i].slice(0,3)+(checked(k,'mob')?' ✓':'')+'</button>').join('')+'</div>'+(!mobilityPlanned(sel)?button('addMob','Legg til på valgt dag','textbtn','add'):'')+'</section>'
 }
 function customEdit(id){
  let item=D(sel).custom.find(t=>t.id===id);
- popup.innerHTML='<form class="form"><h2>Endre oppgave</h2><label>Navn<input required name="label" maxlength="80" value="'+esc(item.name)+'"></label><label>Dato<input required type="date" name="when" value="'+sel+'"></label><label class="flex duplicate"><input type="checkbox" name="copy"> Behold originalen og lag en kopi</label><div class="row">'+button('cancel','Avbryt')+'<button class="btn primary">Lagre</button></div></form>';
+ popup.innerHTML='<form class="form"><h2>Endre oppgave</h2><label>Navn<input required name="label" maxlength="80" value="'+esc(item.name)+'"></label><label>Dato'+dateField(sel,'required name="when"')+'</label><label class="flex duplicate"><input type="checkbox" name="copy"> Behold originalen og lag en kopi</label><div class="row">'+button('cancel','Avbryt')+'<button class="btn primary">Lagre</button></div></form>';
  popup.querySelector('form').onsubmit=e=>{e.preventDefault();let f=e.target.elements,k=f.when.value,name=f.label.value.trim(),copy=f.copy.checked;if(!goodDate(k)||!name)return;
  if(!copy&&k===sel)item.name=name;
  else{let uid='x'+Date.now();(write(k).custom??=[]).push({id:uid,name});if(!copy){toggle(k,uid,checked(sel,id));write(sel).custom=D(sel).custom.filter(t=>t.id!==id);if(D(sel).done)delete D(sel).done[id]}}
@@ -277,7 +361,7 @@ function card(id){
  if(extraIds.includes(id)&&!ok)details+='<div class="flow body">'+button('move','Flytt økt','btn small','calendar',id)+button('skip','Stå over denne uken','btn small','',id)+'</div>';
  if(!defs[id])details+=button('customEdit','Endre, flytt eller kopier','btn small','pen',id)+button('remove','Fjern oppgave','btn small','close',id);
  if(['jp','anki','math','chess'].includes(id))details+=(!session&&sel===today()?button('start','Start fokusøkt','btn small primary','',id):'')+'<div class="body">'+field('Faktisk tidsbruk i minutter (valgfritt)','d.min_'+id,D(sel)['min_'+id],'number','min="0" max="1440"')+'</div>';
- return '<article class="task '+(ok?'done':'')+'"><div class="item"><button class="open" data-act="expand" data-arg="'+id+'" aria-expanded="'+exp+'"><span class="tile" style="--tint:'+cfg[2]+';--tone:'+cfg[3]+'">'+icon(cfg[1])+'</span><span class="stretch"><strong>'+esc(title(id))+'</strong><small>'+esc(sub(id))+'</small></span>'+icon('down')+'</button><button data-act="tick" data-arg="'+id+'" class="check" role="checkbox" aria-label="'+esc(title(id))+'" aria-checked="'+ok+'">'+(ok?icon('tick'):'')+'</button></div>'+(exp?'<div class="info">'+details+'</div>':'')+'</article>'
+ return '<article class="task '+(ok?'done':'')+'"><div class="item"><button class="open" data-act="expand" data-arg="'+id+'" aria-expanded="'+exp+'"><span class="tile" style="--tint:'+cfg[2]+';--tone:'+cfg[3]+'">'+icon(cfg[1])+'</span><span class="stretch"><strong>'+esc(title(id))+'</strong><small>'+esc(sub(id))+'</small><small class="minutes" '+(+D(sel)['min_'+id]?'':'hidden')+'>'+esc(D(sel)['min_'+id])+' min logget</small></span>'+icon('down')+'</button><button data-act="tick" data-arg="'+id+'" class="check" role="checkbox" aria-label="'+esc(title(id))+'" aria-checked="'+ok+'">'+(ok?icon('tick'):'')+'</button></div>'+(exp?'<div class="info">'+details+'</div>':'')+'</article>'
 }
 function hero(){
  let num=progress(sel),all=tasks(sel).length;
@@ -286,9 +370,108 @@ function hero(){
 }
 function jump(){let id=tasks(sel).find(i=>!checked(sel,i));return id?button('jump','<span>Neste · '+esc(title(id))+'</span>'+icon('next'),'jump','',id):button('review','Alt fullført · Se oversikt','jump')}
 function bars(a){return '<div class="chart7">'+a.map((k,i)=>button('select','<span>'+progress(k)+'/'+tasks(k).length+'</span><span class="bar7"><i style="height:'+100*progress(k)/tasks(k).length+'%"></i></span><small>'+days[i].slice(0,3)+'</small>','','',k)).join('')+'</div>'}
-function weekBar(){return '<section class="week">'+ib('back','prev','Forrige uke')+'<div class="days">'+week(sel).map((k,i)=>'<button class="day '+(sel===k?'sel ':'')+(k===today()?'now ':'')+(progress(k)?'has':'')+'" aria-label="'+days[i]+' '+pretty(k)+'" aria-pressed="'+(k===sel)+'" data-act="select" data-arg="'+k+'"><small>'+days[i].slice(0,3)+'</small><b>'+date(k).getDate()+'</b><i></i></button>').join('')+'</div>'+ib('next','next','Neste uke')+'</section>'}
+
+paths.apps='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z';
+paths.search='M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6';
+function shortcuts(){
+ return '<div class="fast">'+button('goLog','Dagslogg','','pen')+button('goApps','Mine apper','','apps')+button('archive','Finn dag','','search')+'</div>';
+}
+function navigateTo(selector){
+ const el=document.querySelector(selector);
+ if(el.tagName==='DETAILS')el.open=true;
+ const top=el.querySelector('h2,summary')||el;
+ top.tabIndex=0;top.focus({preventScroll:true});el.scrollIntoView({block:'start'});
+}
+function hasEntry(k){
+ const d=D(k);
+ return progress(k)||d.custom?.length||d.note||d.bed||d.energy||d.hours==='0'||d.hours||['jp','anki','math','chess'].some(id=>+d['min_'+id]>0);
+}
+function dateField(k,attrs){
+ return '<span class="datebox">'+icon('calendar')+'<span class="dateText" aria-hidden="true">'+k.split('-').reverse().join('.')+'</span><input type="date" aria-label="Velg dato" '+attrs+' value="'+k+'"></span>';
+}
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.matches('.datebox input'))el.previousElementSibling.textContent=goodDate(el.value)?el.value.split('-').reverse().join('.'):'Velg dato';
+});
+function archive(){
+ popup.innerHTML='<div class="form archive"><div class="row"><h2 class="modalTitle">Finn dag</h2>'+ib('cancel','close','Lukk')+'</div><form class="row">'+dateField(sel,'name="when" required')+'<button class="btn primary">Gå til</button>'+button('todayplan','I dag','btn')+'</form><label>Søk i loggen<input type="search" id="query" placeholder="Notat, oppgave eller dato"></label><small role="status" id="matches"></small><div id="found"></div></div>';
+ const rows=Object.keys(data.days).filter(hasEntry).sort().reverse().map(k=>{
+  const names=tasks(k).filter(id=>checked(k,id)||!defs[id]||+D(k)['min_'+id]>0).map(id=>title(id,k)).join(' · ');
+  const label=days[day(k)]+' '+pretty(k)+' '+k.slice(0,4);
+  const line=[D(k).note,names].filter(Boolean).join(' · ')||progress(k)+' av '+tasks(k).length+' fullført';
+  return {k,label,line,search:[label,k,k.split('-').reverse().join('.'),line].join(' ').toLowerCase()};
+ });
+ const find=()=>{
+  const term=$('query').value.trim().toLowerCase(),list=rows.filter(r=>r.search.includes(term));
+  $('matches').textContent=list.length?(list.length===1?'1 dag':list.length+' dager')+' · Nyeste først':term?'Ingen treff. Prøv et annet søkeord.':'Her vises dager du har logget.';
+  const found=$('found');found.replaceChildren();found.scrollTop=0;
+  let offset=0;
+  function more(){
+   found.querySelector('.more')?.remove();
+   found.insertAdjacentHTML('beforeend',list.slice(offset,offset+25).map(r=>button('select','<span><b>'+esc(r.label)+'</b><small>'+esc(r.line)+'</small></span>'+icon('next'),'detail','',r.k)).join(''));
+   offset+=25;
+   if(list.length>offset){const b=document.createElement('button');b.className='more textbtn';b.textContent='Vis flere dager';b.onclick=more;found.append(b)}
+  }
+  more();
+ };
+ popup.querySelector('form').onsubmit=e=>{e.preventDefault();const k=e.target.elements.when.value;if(goodDate(k)){popup.close();tab='plan';sel=k;opened='';render();window.scrollTo(0,0)}};
+ $('query').oninput=find;find();popup.showModal();
+}
+function weekBar(){
+ return '<section class="week">'+ib('back','prev','Forrige uke')+'<div class="days">'+week(sel).map((k,i)=>{
+ const n=progress(k),total=tasks(k).length;
+ return '<button class="day '+(sel===k?'sel ':'')+(k===today()?'now ':'')+(n===total?'complete':'')+'" aria-label="'+days[i]+' '+pretty(k)+', '+n+' av '+total+' fullført" aria-pressed="'+(k===sel)+'" data-act="select" data-arg="'+k+'"><small>'+days[i].slice(0,3)+'</small><b>'+date(k).getDate()+'</b><span class="meter"><span style="width:'+100*n/total+'%"></span></span></button>';
+ }).join('')+'</div>'+ib('next','next','Neste uke')+'</section>';
+}
+function sessionCount(n){return n+(n===1?' økt':' økter')}
+function weekTotal(a){
+ const n=a.reduce((s,k)=>s+progress(k),0),total=a.reduce((s,k)=>s+tasks(k).length,0);
+ return '<div class="weekTotal">'+n+' av '+total+' oppgaver fullført · '+Math.round(n*100/total)+' %</div>';
+}
+function undoTick(k,id,done){
+ const el=$('notice');
+ toast(done?'Fullført':'Markering fjernet');
+ clearTimeout(timer);
+ const b=document.createElement('button');b.textContent='Angre';el.appendChild(b);
+ b.onclick=()=>{
+  el.hidden=true;
+  if(!tasks(k).includes(id)||checked(k,id)!==done)return;
+  toggle(k,id,!done);save();render();
+ };
+ timer=setTimeout(()=>{el.hidden=true;el.replaceChildren()},5500);
+}
+function endFocus(){
+ if(!session)return;
+ const active=session,{k,id}=active,prop='min_'+id;
+ const before=Number(D(k)[prop]||0),limit=Math.max(0,1440-before),n=Math.round(elapsed()/60);
+ const canFinish=tasks(k).includes(id)&&!checked(k,id);
+ popup.innerHTML='<form class="form"><div><h2 class="modalTitle" tabindex="-1" autofocus>'+esc(title(id,k))+'</h2><small>'+pretty(k)+' · '+before+' min registrert fra før</small></div><label>Legg til minutter<input type="number" inputmode="numeric" required min="0" max="'+limit+'" step="1" name="mins" value="'+n+'"></label><small id="sumTime"></small>'+(canFinish?'<label class="optionLine"><input type="checkbox" name="done">Marker oppgaven som fullført</label>':checked(k,id)?'<small>Oppgaven er allerede fullført.</small>':'<small>Tiden lagres på dagen du startet økten.</small>')+'<div role="alert" class="errorMsg"></div><div class="row">'+button('cancel','Avbryt')+'<button class="btn primary">Lagre og avslutt</button></div></form>';
+ const form=popup.querySelector('form'),f=form.elements;
+ f.mins.oninput=()=>{$('sumTime').textContent=f.mins.validity.valid?'Totalt denne dagen · '+(before+Number(f.mins.value))+' min':'Velg mellom 0 og '+limit+' minutter.'};
+ f.mins.oninput();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const minutes=Number(f.mins.value),finish=f.done?.checked;
+  if(session!==active||Number(D(k)[prop]||0)!==before){popup.close();return toast('Økten er endret. Sjekk tiden på nytt.')}
+  if(!Number.isInteger(minutes)||minutes<0||minutes>limit)return;
+  if(minutes||finish){
+   const original=data.days[k],d={...original};
+   if(minutes)d[prop]=String(before+minutes);
+   if(finish)d.done={...d.done,[id]:true};
+   data.days[k]=d;save();
+   if($('err').textContent){
+    if(original)data.days[k]=original;else delete data.days[k];
+    form.querySelector('.errorMsg').textContent='Kunne ikke lagre. Økten er fortsatt åpen.';return;
+   }
+  }
+  session=null;persist();popup.close();render();
+  if(finish&&sel===k)document.querySelector('.orbit')?.classList.add('lit');
+  toast(minutes?minutes+' min lagt til'+(finish?' · Fullført':''):finish?'Oppgaven er fullført':'Avsluttet uten å legge til tid');
+ };
+ popup.showModal();
+}
 function log(){
- let v=D(sel);return '<section class="panel log"><div class="row"><h2>Dagslogg</h2><span class="save" id="saved"></span></div><div class="two">'+field('Søvn i natt (t)','d.hours',v.hours,'number','min="0" max="24" step="0.1" inputmode="decimal" placeholder="Timer"')+field('Lys av i kveld','d.bed',v.bed,'time')+'</div><div class="field">Energi<div class="energy">'+[1,2,3,4,5].map(n=>'<button aria-pressed="'+(+v.energy===n)+'" class="'+(+v.energy===n?'active':'')+'" data-act="energy" data-arg="'+n+'">'+n+'</button>').join('')+'</div><div class="row"><small>Sliten</small><small>Full av energi</small></div></div>'+area('Notat','d.note',v.note,'Hva vil du huske fra dagen?')+'</section>'
+ let v=D(sel);return '<section class="panel log"><div class="row"><h2>Dagslogg</h2><span class="save" id="saved"></span></div><div class="two">'+field('Søvn i natt (t)','d.hours',v.hours,'number','min="0" max="24" step="0.01" inputmode="decimal" placeholder="Timer"')+field('Lys av i kveld','d.bed',v.bed,'time')+'</div><div class="field">Energi<div class="energy">'+[1,2,3,4,5].map(n=>'<button aria-pressed="'+(+v.energy===n)+'" class="'+(+v.energy===n?'active':'')+'" data-act="energy" data-arg="'+n+'">'+n+'</button>').join('')+'</div><div class="row"><small>Sliten</small><small>Full av energi</small></div></div>'+area('Notat','d.note',v.note,'Hva vil du huske fra dagen?')+button('up','Tilbake til planen','textbtn','calendar')+'</section>'
 }
 function spare(){
  const choices=[
@@ -302,19 +485,19 @@ function spare(){
 }
 function overview(){
  const ids=tasks(sel),old=W(shift(sel,-7)).adjust;
- return hero()+weekBar()+'<div class="grid"><div class="stack"><section class="panel"><div class="row"><h2>Dagens plan</h2>'+button('add','Legg til','textbtn','add')+'</div>'+ids.map(card).join('')+extraIds.filter(id=>W(sel)[id]===-1).map(id=>button('restore','Legg tilbake '+title(id).toLowerCase()+' i dag','btn small body','add',id)).join('')+'</section><section class="panel"><div class="row"><h3>Ukens fokus</h3>'+button('review','Ukesjekk','textbtn','checklist')+'</div><p>'+esc(old||'Prioriter søvn før jobb. På tunge dager kan du flytte læringsøkten og vente med nye kort.')+'</p></section>'+mobilityWeek()+spare()+'</div><div class="stack">'+log()+quickLinks()+'<section class="panel"><div class="row"><h3>Velg dato</h3>'+button('today','I dag','btn small tagbtn')+'</div><input aria-label="Gå til dato" type="date" id="choose" value="'+sel+'"></section></div></div>'
+ return hero()+weekBar()+shortcuts()+'<div class="grid"><div class="stack"><section class="panel"><div class="row compactHeader"><h2>Dagens plan</h2>'+button('add','Legg til','textbtn','add')+'</div>'+ids.map(card).join('')+extraIds.filter(id=>W(sel)[id]===-1).map(id=>button('restore','Legg tilbake '+title(id).toLowerCase()+' i dag','btn small body','add',id)).join('')+'</section><section class="panel"><div class="row"><h3>Ukens fokus</h3>'+button('review','Ukesjekk','textbtn','checklist')+'</div><p>'+esc(old||'Prioriter søvn før jobb. På tunge dager kan du flytte læringsøkten og vente med nye kort.')+'</p></section>'+mobilityWeek()+spare()+'</div><div class="stack">'+log()+quickLinks()+'<section class="panel"><div class="row"><h3>Velg dato</h3>'+button('today','I dag','btn small tagbtn')+'</div>'+dateField(sel,'id="choose"')+'</section></div></div>'
 }
 function stat(v,t){return '<div class="stat"><b class="number">'+v+'</b><small>'+t+'</small></div>'}
 function sum(keys){
  let avg=k=>{let a=keys.map(d=>D(d)[k]).filter(x=>x!=null&&x!==''&&Number.isFinite(+x));return a.length?(a.reduce((s,x)=>s+Number(x),0)/a.length).toLocaleString('nb-NO',{maximumFractionDigits:1}):'–'};
  let count=id=>keys.filter(k=>checked(k,id)).length;
- let totals=['jp','anki','math','chess'].map(id=>{let a=keys.map(k=>D(k)['min_'+id]).filter(x=>x!==''&&x!=null);return '<div class="row detail"><span>'+defs[id][0]+'</span><b>'+count(id)+' økter'+(a.length?' · '+a.reduce((s,x)=>s+Number(x),0)+' min':'')+'</b></div>'}).join('');
+ let totals=['jp','anki','math','chess'].map(id=>{let a=keys.map(k=>D(k)['min_'+id]).filter(x=>x!==''&&x!=null);return '<div class="row detail"><span>'+defs[id][0]+'</span><b>'+sessionCount(count(id))+(a.length?' · '+a.reduce((s,x)=>s+Number(x),0)+' min':'')+'</b></div>'}).join('');
  return '<div class="two">'+stat(avg('hours'),'Søvn i snitt (t)')+stat(avg('energy'),'Energi i snitt / 5')+stat(count('gym'),'Treningsøkter')+stat(count('sleep'),'Kveldsrutiner')+stat(count('mob'),'Bevegelighet')+stat(keys.reduce((n,k)=>n+['jp','anki','math','chess'].reduce((a,id)=>a+(Number(D(k)['min_'+id])||0),0),0),'Læring (min)')+'</div><div class="body">'+totals+'</div><small class="body">Snitt og tidsbruk beregnes fra utfylte felt. En strek betyr at data mangler.</small>'
 }
 function review(){
  let w=W(sel),a=week(sel),m=M(sel),dates=Array.from({length:new Date(date(sel).getFullYear(),date(sel).getMonth()+1,0).getDate()},(_,i)=>shift(month(sel)+'-01',i));
- let hist=dates.filter(k=>progress(k)||['jp','anki','math','chess'].some(id=>Number(D(k)['min_'+id])>0)||D(k).note||D(k).hours||D(k).energy||D(k).bed).reverse();
- return '<div class="row toolbar"><h2>'+pretty(a[0])+(a[0].slice(0,4)!==a[6].slice(0,4)?' '+a[0].slice(0,4):'')+' – '+pretty(a[6])+' '+date(a[6]).getFullYear()+'</h2><div class="flex">'+ib('back','prev','Forrige uke')+button('today','Denne uken','btn')+ib('next','next','Neste uke')+'</div></div><div class="grid between"><section class="panel stack"><h2>Uken i tall</h2>'+bars(a)+'<div>'+sum(a)+'</div></section><section class="panel form"><h2>Ukesjekk</h2>'+select('Repetisjonskø','w.queue',w.queue,['Mindre','Uendret','Større'])+select('Fikk du nok fritid?','w.free',w.free,['Ja','Delvis','Nei'])+area('Hva fungerte?','w.win',w.win)+area('Én endring til neste uke','w.adjust',w.adjust,'Vises under neste ukes fokus')+button('finish','Fullfør ukesjekk','btn primary','tick')+'</section></div><div class="grid"><section class="panel stack"><h2>'+cap(fmt(sel,{month:'long',year:'numeric'}))+'</h2><div>'+sum(dates)+'</div><h3>Historikk</h3><div>'+(hist.map(k=>'<button class="detail" data-act="select" data-arg="'+k+'">'+pretty(k)+' · '+progress(k)+' av '+tasks(k).length+' fullført<small>'+esc(D(k).note)+'</small></button>').join('')||'<small>Ingen registreringer denne måneden.</small>')+'</div></section><section class="panel form"><h2>Månedssjekk</h2>'+area('Sammenlignbart løft og kroppskontroll','m.lift',m.lift)+area('Matte, japansk og sjakk i praksis','m.learn',m.learn)+area('Hva tar du med til neste måned?','m.next',m.next)+'<span class="save" id="saved"></span></section></div>'
+ let hist=dates.filter(hasEntry).reverse();
+ return '<div class="row toolbar"><h2>'+pretty(a[0])+(a[0].slice(0,4)!==a[6].slice(0,4)?' '+a[0].slice(0,4):'')+' – '+pretty(a[6])+' '+date(a[6]).getFullYear()+'</h2><div class="flex">'+ib('back','prev','Forrige uke')+button('today','Denne uken','btn')+ib('next','next','Neste uke')+'</div></div><div class="grid between"><section class="panel stack"><h2>Uken i tall</h2>'+weekTotal(a)+bars(a)+'<div>'+sum(a)+'</div></section><section class="panel form"><h2>Ukesjekk</h2>'+select('Repetisjonskø','w.queue',w.queue,['Mindre','Uendret','Større'])+select('Fikk du nok fritid?','w.free',w.free,['Ja','Delvis','Nei'])+area('Hva fungerte?','w.win',w.win)+area('Én endring til neste uke','w.adjust',w.adjust,'Vises under neste ukes fokus')+button('finish','Fullfør ukesjekk','btn primary','tick')+'</section></div><div class="grid"><section class="panel stack"><h2>'+cap(fmt(sel,{month:'long',year:'numeric'}))+'</h2><div>'+sum(dates)+'</div><div class="row"><h3>Historikk</h3>'+button('archive','Finn dag','textbtn','search')+'</div><div>'+(hist.map(k=>'<button class="detail" data-act="select" data-arg="'+k+'">'+pretty(k)+' · '+progress(k)+' av '+tasks(k).length+' fullført<small class="shownote">'+esc(D(k).note||D(k).custom?.map(t=>t.name).join(' · '))+'</small></button>').join('')||'<small>Ingen registreringer denne måneden.</small>')+'</div></section><section class="panel form"><h2>Månedssjekk</h2>'+area('Sammenlignbart løft og kroppskontroll','m.lift',m.lift)+area('Matte, japansk og sjakk i praksis','m.learn',m.learn)+area('Hva tar du med til neste måned?','m.next',m.next)+'<span class="save" id="saved"></span></section></div>'
 }
 
 function settings(){
@@ -325,7 +508,7 @@ let session=null
 try{let x=JSON.parse(localStorage.getItem('plan.focus'));if(x&&goodDate(x.k)&&['jp','anki','math','chess'].includes(x.id)&&Number.isFinite(x.start)&&(!x.paused||Number.isFinite(x.paused)))session=x}catch{}
 function persist(){try{localStorage.setItem('plan.focus',JSON.stringify(session))}catch{toast('Klokken varer bare mens siden er åpen')}}
 function elapsed(){return Math.max(0,Math.floor(((session.paused||Date.now())-session.start)/1000))}
-function clock(){if(!session)return '';return '<aside class="clock"><div><small>'+title(session.id)+' · '+pretty(session.k)+'</small><b id="elapsed"></b></div><div class="flex">'+button('pauseFocus',session.paused?'Fortsett':'Pause','btn small')+button('stop','Avslutt og logg','btn small primary')+button('discard','Forkast','btn small')+'</div></aside>'}
+function clock(){if(!session)return '';return '<aside class="clock '+(session.paused?'paused':'')+'"><div><small>'+(session.paused?'Pause · ':'')+title(session.id)+' · '+pretty(session.k)+'</small><b id="elapsed"></b></div><div class="flex">'+button('pauseFocus',session.paused?'Fortsett':'Pause','btn small')+button('stop','Avslutt','btn small primary')+button('discard','Forkast','btn small')+'</div></aside>'}
 function updateClock(){if(session&&$('elapsed')){let n=elapsed();$('elapsed').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}}
 setInterval(updateClock,1000)
 function render(){
@@ -382,31 +565,49 @@ function phonePref(id){try{return localStorage.getItem('plan.ios.'+id)==='on'}ca
 
 function editModal(id){
  const move=id!=='add';
- popup.innerHTML='<form class="form"><h2>'+(move?'Flytt '+title(id):'Ny oppgave')+'</h2>'+(move?'<label>Velg dag denne uken<select name="val">'+week(sel).map((k,i)=>'<option value="'+i+'" '+(sel===k?'selected':'')+'>'+days[i]+' '+pretty(k)+'</option>').join('')+'</select></label>':'<label>Oppgave for '+pretty(sel)+'<input name="val" required maxlength="80" placeholder="For eksempel balansetrening"></label>')+'<div class="row">'+button('cancel','Avbryt')+'<button class="btn primary">Lagre</button></div></form>';
+ popup.innerHTML='<form class="form"><h2>'+(move?'Flytt '+title(id):'Ny oppgave')+'</h2>'+(move?'<label>Velg dag denne uken<select name="val">'+week(sel).map((k,i)=>'<option value="'+i+'" '+(sel===k?'selected':'')+'>'+days[i]+' '+pretty(k)+'</option>').join('')+'</select></label>':'<label>Oppgave for '+pretty(sel)+'<input name="val" required maxlength="80" placeholder="For eksempel balansetrening"></label><label>Gjenta<select name="repeat"><option value="1">Bare denne dagen</option><option value="2">Ukentlig i 2 uker</option><option value="4">Ukentlig i 4 uker</option><option value="8">Ukentlig i 8 uker</option></select></label><small id="range"></small>')+'<div class="row">'+button('cancel','Avbryt')+'<button class="btn primary">Lagre</button></div></form>';
+ if(!move){
+  const field=popup.querySelector('[name=repeat]');
+  field.onchange=()=>{$('range').textContent=+field.value===1?'':field.value+' oppgaver til og med '+pretty(shift(sel,7*(+field.value-1)))+'. Hver oppgave kan endres separat.'};
+ }
  popup.querySelector('form').onsubmit=e=>{e.preventDefault();let v=e.target.elements.val.value.trim();if(!v)return;
  if(move){(data.weeks[monday(sel)]??={})[id]=Number(v);sel=week(sel)[Number(v)]}
- else (write(sel).custom??=[]).push({id:'x'+Date.now(),name:v});
+ else {
+  const n=Number(e.target.elements.repeat.value);
+  if(![1,2,4,8].includes(n)||!goodDate(shift(sel,7*(n-1))))return;
+  const base=Date.now();
+  for(let i=0;i<n;i++)(write(shift(sel,7*i)).custom??=[]).push({id:'x'+(base+i),name:v});
+  if(n>1)toast(n+' oppgaver lagt til');
+ }
  popup.close();opened='';save();render()
  };popup.showModal()
 }
 document.addEventListener('input',e=>{
  let el=e.target,b=el.dataset.bind;if(!b)return;
- let [scope,k]=b.split('.');if(!el.validity.valid||((k==='stop'||k==='bed')&&!el.value)){if($('saved'))$('saved').textContent='Sjekk feltet';return}
+ let [scope,k]=b.split('.');if(!el.validity.valid||(scope==='s'&&(k==='stop'||k==='bed')&&!el.value)){el.setAttribute('aria-invalid','true');if($('saved'))$('saved').textContent='Sjekk feltet';return}el.removeAttribute('aria-invalid');
  if(scope==='s'&&k==='url'&&el.value&&!safeURL(el.value)){if($('saved'))$('saved').textContent='Bruk en https-adresse';return}
  let z=scope==='s'?data.settings:scope==='w'?(data.weeks[monday(sel)]??={}):scope==='m'?(data.months[month(sel)]??={}):write(sel);
- z[k]=el.value;if(scope==='s'&&k==='url')$('gymLink').innerHTML=appLink('gym');save();if($('saved'))$('saved').textContent=$('err').textContent?'':'Lagret lokalt';
+ z[k]=el.value;if(k.startsWith('min_')){const out=el.closest('.task').querySelector('.minutes');out.hidden=!Number(el.value);out.textContent=el.value+' min logget'}if(scope==='s'&&k==='url')$('gymLink').innerHTML=appLink('gym');save();if($('saved'))$('saved').textContent=$('err').textContent?'':'Lagret lokalt';
 });
 document.addEventListener('change',e=>{
  if(e.target.dataset.short){const id=e.target.dataset.short;
  try{localStorage.setItem('plan.ios.'+id,e.target.checked?'on':'off');$('test-'+id).innerHTML=appLink(id);toast('Lagret på denne enheten')}catch{e.target.checked=!e.target.checked;toast('Kunne ikke lagre')}}
 
- if(e.target.id==='choose'&&goodDate(e.target.value)){sel=e.target.value;opened='';render()}
+ if(e.target.id==='choose'&&goodDate(e.target.value)){sel=e.target.value;opened='';render();window.scrollTo(0,0)}
  if(e.target.id==='file'){loadFile(e.target.files[0]);e.target.value=''}
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
- let {act:a,arg:v}=b.dataset,prev=opened;opened='';
+ let {act:a,arg:v}=b.dataset,prev=opened;
+ if(['select','todayplan','today','back','next','review','settings','plan','finish','iphone','skip','remove','start'].includes(a)){
+  opened='';$('notice').hidden=true;
+ }
+ if(popup.open&&['select','todayplan'].includes(a))popup.close();
  switch(a){
+ case 'archive':return archive();
+ case 'goLog':return navigateTo('.panel.log');
+ case 'goApps':return navigateTo('.panel.prefs');
+ case 'up':return navigateTo('.hero');
  case 'seal':opened=prev;return showCompass();
  case 'locate':popup.close();opened=v;render();document.querySelector('.open[aria-expanded=true]')?.scrollIntoView({block:'center'});return;
  case 'guide':stepDay=sel;stepIndex=skips=holdUntil=0;holdLeft=20;stretchGuide();popup.showModal();return;
@@ -427,23 +628,23 @@ document.addEventListener('click',e=>{
 
  case 'theme':theme(!themeRoot.classList.contains('dark'));try{localStorage.setItem('plan.theme',themeRoot.classList.contains('dark')?'dark':'light')}catch{}opened=prev;break;
  case 'jump':opened=v;render();document.querySelector('.open[aria-expanded=true]')?.scrollIntoView({block:'center'});return;
- case 'start':session={k:sel,id:v,start:Date.now()};persist();window.scrollTo(0,0);break;
+ case 'start':if(session||sel!==today())return;session={k:sel,id:v,start:Date.now()};persist();window.scrollTo(0,0);break;
  case 'discard':if(!confirm('Forkaste fokusøkten uten å logge tiden?'))return;session=null;persist();break;
- case 'stop':{if(!session)return;let n=Math.round(elapsed()/60),k=session.k,p='min_'+session.id,total=Number(D(k)[p]||0)+n;
- if(!confirm('Legge til '+n+' min på '+title(session.id)+' den '+pretty(k)+'?'))return;
- if(!Number.isFinite(total)||total>1440){toast('For lang økt. Før tiden manuelt.');return}
- if(n){write(k)[p]=String(total);save();if($('err').textContent)return}
- session=null;persist();toast(n?n+' min lagt til':'Avsluttet uten å legge til tid');break}
-
- case 'tick':toggle(sel,v,!checked(sel,v));save();break;
+ case 'stop':return endFocus();
+ case 'tick':{
+  const done=!checked(sel,v);toggle(sel,v,done);save();
+  if(!$('err').textContent)undoTick(sel,v,done);
+  if(done&&opened===v)opened='';
+  break;
+ }
  case 'expand':opened=prev===v?'':v;break;
  case 'energy':write(sel).energy=+D(sel).energy===+v?'':v;save();break;
  case 'skip':(data.weeks[monday(sel)]??={})[v]=-1;save();toast('Økten er tatt ut denne uken');break;
  case 'restore':(data.weeks[monday(sel)]??={})[v]=day(sel);save();break;
  case 'remove':if(!confirm('Fjerne denne oppgaven?')){opened=prev;return}write(sel).custom=D(sel).custom.filter(t=>t.id!==v);if(D(sel).done)delete D(sel).done[v];save();break;
- case 'select':if(tab==='review')window.scrollTo(0,0);sel=v;tab='plan';break;
- case 'todayplan':tab='plan';sel=today();break;
- case 'today':sel=today();break;
+ case 'select':window.scrollTo(0,0);sel=v;tab='plan';break;
+ case 'todayplan':window.scrollTo(0,0);tab='plan';sel=today();break;
+ case 'today':window.scrollTo(0,0);sel=today();break;
  case 'next':case 'back':sel=shift(sel,a==='next'?7:-7);break;
  case 'review':case 'settings':case 'plan':tab=a;window.scrollTo(0,0);break;
  case 'add':case 'move':return editModal(v||'add');
@@ -457,9 +658,9 @@ document.addEventListener('click',e=>{
  render()
  if((a==='tick'&&checked(sel,v))||a==='stretchDone')document.querySelector('.orbit')?.classList.add('lit')
 });
-let last=today();function midnight(){if(last!==today()&&!popup.open&&!document.activeElement.matches('input,textarea,select')){if(sel===last)sel=today();last=today();render()}}
+let last=today();function midnight(){if(last!==today()&&!popup.open&&!document.activeElement.matches('input,textarea,select')){if(sel===last){sel=today();opened='';$('notice').hidden=true}last=today();render()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){midnight();updateClock();countHold()}});window.addEventListener('focus',midnight);setInterval(midnight,60000);
-window.addEventListener('storage',e=>{if(e.key==='plan.focus'){location.reload();return}if(e.key===KEY&&e.newValue)try{data=validate(JSON.parse(e.newValue));render()}catch{warn()}});
+window.addEventListener('storage',e=>{if(e.key==='plan.focus'){location.reload();return}if(e.key===KEY&&e.newValue)try{data=validate(JSON.parse(e.newValue));$('notice').hidden=true;if(popup.open&&!$('hold')&&!popup.querySelector('.guide')){popup.close();toast('Loggen ble endret i en annen fane')}render()}catch{warn()}});
 try{let s=localStorage.getItem(KEY);if(s)data=validate(JSON.parse(s));}catch{blocked=true;warn()}
 render();
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>toast('Frakoblet bruk er utilgjengelig'));
