@@ -77,6 +77,27 @@ input,textarea,select{font-size:16px}
 @media(max-width:760px){.hero{min-height:182px;padding:20px}.hero .tag{font-size:10px;letter-spacing:1px}.orbit{right:3%;width:min(31vw,145px)}.orbit b{font-size:22px}.hero .jump{font-size:13px;padding:7px 9px}.brand{font-size:18px}.navtools{gap:4px}.navtools .ico{width:34px;border:none;background:transparent}.hero:after{background:linear-gradient(90deg,#09132af7,transparent 110%)}.week{margin:14px 0}.item{min-height:76px}.navtools svg{width:19px}.open small{font-size:12px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.brand svg{display:none}.hero .tag{letter-spacing:0}.hero{padding:14px}.tab{font-size:12px}.two{grid-template-columns:1fr}}
 
+
+.hero{padding-block:26px;min-height:238px}
+.orbit{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:202px;right:8%;aspect-ratio:auto}
+.seal{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#070b24db 45%,transparent 70%);filter:drop-shadow(0 4px 15px #080d24a6)}
+.seal svg,.orbit .seal svg{position:static;display:block;width:100%;height:100%;filter:none}
+.seal.full{filter:drop-shadow(0 0 11px #72dfff75)}
+.seal.big{width:min(100%,300px);margin:0 auto 12px}
+.sealView{text-align:center}.sealView .detail{overflow-wrap:anywhere}.sealView .detail span{flex:1}.sealView .detail svg:first-child{color:var(--green)}
+.orbit .percent{font-weight:700;color:#efffff;background:#080f25ec;font-size:14px;border-radius:100px;padding:2px 13px;line-height:1.4;border:1px solid #79dcff70;position:relative;margin-top:-10px;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.lit .seal{animation:pulseSeal .65s ease-out}.lit .seal.full{animation:winSeal 1s ease-out}@keyframes pulseSeal{40%{transform:scale(1.045);filter:drop-shadow(0 0 12px #69d9ff)}}@keyframes winSeal{45%{transform:scale(1.08);filter:drop-shadow(0 0 17px #ffd677)}}}
+.appLinks{align-items:center;margin:8px 0}.linkList .row{flex-wrap:wrap;gap:4px}.prefs summary{font-weight:650;cursor:pointer}.prefs[open] summary{color:var(--green)}
+.mobdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0}
+.mobdays button{background:var(--field);border-radius:10px;font-size:12px;padding:10px 0;border:1px solid var(--line)}
+.mobdays button[aria-pressed=true]{background:var(--mint);color:var(--green);border-color:var(--green)}
+[data-arg=mob]{--hue:#edb2ff}.guide progress{width:100%;accent-color:var(--green)}.guide h2,.guide p{margin:0}.guide strong{font-size:34px;text-align:center;font-variant-numeric:tabular-nums}.guide .primary{min-height:52px}.form .duplicate{display:flex}.duplicate input{width:20px;height:20px;flex-shrink:0}.info .textbtn{margin:5px 0}.info a{overflow-wrap:anywhere}.info .btn{white-space:normal}
+dialog{max-height:90dvh;overflow:auto}.clock .btn{white-space:normal}.clock .flex{gap:6px}.form>*{min-width:0}
+@media(max-width:760px){.orbit{width:min(36vw,164px);right:2%}.hero{min-height:198px}.hero .tag{max-width:62%;line-height:1.5}.hero .jump{max-width:60%;margin-top:12px}.orbit .percent{font-size:12px;margin-top:-4px}.hero h1{font-size:clamp(25px,7vw,34px)}.hero .flex{margin-top:5px}.two input{padding-inline:7px;max-width:100%}input[type=time],input[type=date]{appearance:none;min-height:44px}}
+@media(max-width:360px){.hero{padding:14px;min-height:176px}.mobdays button{font-size:11px}}
+
+
+.manual{padding-left:20px;margin:0}.manual li+li{margin-top:7px}.duplicate input{accent-color:var(--green)}
 </style></head>
 <body>
 <header><nav class="wrap" id="nav"></nav></header>
@@ -106,7 +127,7 @@ const week=k=>Array.from({length:7},(_,i)=>shift(monday(k),i));
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const month=k=>k.slice(0,7),pretty=k=>fmt(k,{day:'numeric',month:'long'});
 const days=['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag'];
-const KEY='peak-human-2027.v1',initial=()=>({version:1,days:{},weeks:{},months:{},settings:{url:'',stop:'21:30',bed:'22:00'}});
+const KEY='peak-human-2027.v1',initial=()=>({version:1,days:{},weeks:{},months:{},settings:{url:'',stretchFrom:'2026-12-30',stop:'21:30',bed:'22:00'}});
 let data=initial(),sel=today(),tab='plan',opened='',timer,blocked=false;
 function warn(){ $('err').innerHTML='<p class="warning">Lagring er utilgjengelig. Last ned en kopi i innstillinger før du lukker siden.</p>' }
 
@@ -143,27 +164,98 @@ c.globalAlpha=1;
  const img=c.getImageData(0,0,w,h);for(let i=0;i<img.data.length;i+=4){let n=(rand()-.5)*12;for(let j=0;j<3;j++)img.data[i+j]+=n}c.putImageData(img,0,0)
 }
 
+const art={"defs":"<defs>    <radialGradient id=\"bgGrad\" cx=\"50%\" cy=\"50%\" r=\"70%\">      <stop offset=\"0%\" stop-color=\"#1b224d\"/>      <stop offset=\"55%\" stop-color=\"#0b1024\"/>      <stop offset=\"100%\" stop-color=\"#04060e\"/>    </radialGradient>    <filter id=\"glow\" x=\"-25%\" y=\"-25%\" width=\"150%\" height=\"150%\">      <feGaussianBlur stdDeviation=\"4.5\" result=\"blur\"/>      <feMerge>        <feMergeNode in=\"blur\"/>        <feMergeNode in=\"SourceGraphic\"/>      </feMerge>    </filter>  </defs>","rim":"<circle cx=\"256\" cy=\"256\" r=\"215\" fill=\"none\" stroke=\"#6eafff\" stroke-opacity=\"0.75\" stroke-width=\"2.2\"/>    <circle cx=\"256\" cy=\"256\" r=\"197\" fill=\"none\" stroke=\"#9c78ff\" stroke-opacity=\"0.82\" stroke-width=\"1.8\"/>    <circle cx=\"256\" cy=\"256\" r=\"158.7\" fill=\"none\" stroke=\"#62e2ff\" stroke-opacity=\"0.88\" stroke-width=\"2.2\"/>    <path d=\"M 468.9 333.49 A 226.56 226.56 0 0 1 333.49 468.9\" fill=\"none\" stroke=\"#66e8ff\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>    <path d=\"M 178.51 468.9 A 226.56 226.56 0 0 1 43.1 333.49\" fill=\"none\" stroke=\"#66e8ff\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>    <path d=\"M 43.1 178.51 A 226.56 226.56 0 0 1 178.51 43.1\" fill=\"none\" stroke=\"#66e8ff\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>    <path d=\"M 333.49 43.1 A 226.56 226.56 0 0 1 468.9 178.51\" fill=\"none\" stroke=\"#66e8ff\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>","ticks":"<line x1=\"449.28\" y1=\"256.0\" x2=\"480.0\" y2=\"256.0\" stroke=\"#8cf0ff\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"453.65\" y1=\"273.29\" x2=\"468.95\" y2=\"274.63\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"451.39\" y1=\"290.45\" x2=\"466.51\" y2=\"293.12\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"447.64\" y1=\"307.35\" x2=\"462.48\" y2=\"311.33\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"442.44\" y1=\"323.86\" x2=\"456.87\" y2=\"329.11\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"435.81\" y1=\"339.85\" x2=\"449.73\" y2=\"346.34\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"423.39\" y1=\"352.64\" x2=\"441.12\" y2=\"362.88\" stroke=\"#aa8cff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"418.52\" y1=\"369.8\" x2=\"431.1\" y2=\"378.61\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"407.98\" y1=\"383.53\" x2=\"419.75\" y2=\"393.4\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"396.29\" y1=\"396.29\" x2=\"407.15\" y2=\"407.15\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"383.53\" y1=\"407.98\" x2=\"393.4\" y2=\"419.75\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"369.8\" y1=\"418.52\" x2=\"378.61\" y2=\"431.1\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"352.64\" y1=\"423.39\" x2=\"362.88\" y2=\"441.12\" stroke=\"#aa8cff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"339.85\" y1=\"435.81\" x2=\"346.34\" y2=\"449.73\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"323.86\" y1=\"442.44\" x2=\"329.11\" y2=\"456.87\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"307.35\" y1=\"447.64\" x2=\"311.33\" y2=\"462.48\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"290.45\" y1=\"451.39\" x2=\"293.12\" y2=\"466.51\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"273.29\" y1=\"453.65\" x2=\"274.63\" y2=\"468.95\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"256.0\" y1=\"449.28\" x2=\"256.0\" y2=\"480.0\" stroke=\"#8cf0ff\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"238.71\" y1=\"453.65\" x2=\"237.37\" y2=\"468.95\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"221.55\" y1=\"451.39\" x2=\"218.88\" y2=\"466.51\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"204.65\" y1=\"447.64\" x2=\"200.67\" y2=\"462.48\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"188.14\" y1=\"442.44\" x2=\"182.89\" y2=\"456.87\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"172.15\" y1=\"435.81\" x2=\"165.66\" y2=\"449.73\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"159.36\" y1=\"423.39\" x2=\"149.12\" y2=\"441.12\" stroke=\"#aa8cff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"142.2\" y1=\"418.52\" x2=\"133.39\" y2=\"431.1\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"128.47\" y1=\"407.98\" x2=\"118.6\" y2=\"419.75\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"115.71\" y1=\"396.29\" x2=\"104.85\" y2=\"407.15\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"104.02\" y1=\"383.53\" x2=\"92.25\" y2=\"393.4\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"93.48\" y1=\"369.8\" x2=\"80.9\" y2=\"378.61\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"88.61\" y1=\"352.64\" x2=\"70.88\" y2=\"362.88\" stroke=\"#aa8cff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"76.19\" y1=\"339.85\" x2=\"62.27\" y2=\"346.34\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"69.56\" y1=\"323.86\" x2=\"55.13\" y2=\"329.11\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"64.36\" y1=\"307.35\" x2=\"49.52\" y2=\"311.33\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"60.61\" y1=\"290.45\" x2=\"45.49\" y2=\"293.12\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"58.35\" y1=\"273.29\" x2=\"43.05\" y2=\"274.63\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"62.72\" y1=\"256.0\" x2=\"32.0\" y2=\"256.0\" stroke=\"#8cf0ff\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"58.35\" y1=\"238.71\" x2=\"43.05\" y2=\"237.37\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"60.61\" y1=\"221.55\" x2=\"45.49\" y2=\"218.88\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"64.36\" y1=\"204.65\" x2=\"49.52\" y2=\"200.67\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"69.56\" y1=\"188.14\" x2=\"55.13\" y2=\"182.89\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"76.19\" y1=\"172.15\" x2=\"62.27\" y2=\"165.66\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"88.61\" y1=\"159.36\" x2=\"70.88\" y2=\"149.12\" stroke=\"#aa8cff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"93.48\" y1=\"142.2\" x2=\"80.9\" y2=\"133.39\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"104.02\" y1=\"128.47\" x2=\"92.25\" y2=\"118.6\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"115.71\" y1=\"115.71\" x2=\"104.85\" y2=\"104.85\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"128.47\" y1=\"104.02\" x2=\"118.6\" y2=\"92.25\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"142.2\" y1=\"93.48\" x2=\"133.39\" y2=\"80.9\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"159.36\" y1=\"88.61\" x2=\"149.12\" y2=\"70.88\" stroke=\"#aa8cff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"172.15\" y1=\"76.19\" x2=\"165.66\" y2=\"62.27\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"188.14\" y1=\"69.56\" x2=\"182.89\" y2=\"55.13\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"204.65\" y1=\"64.36\" x2=\"200.67\" y2=\"49.52\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"221.55\" y1=\"60.61\" x2=\"218.88\" y2=\"45.49\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"238.71\" y1=\"58.35\" x2=\"237.37\" y2=\"43.05\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"256.0\" y1=\"62.72\" x2=\"256.0\" y2=\"32.0\" stroke=\"#8cf0ff\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><line x1=\"273.29\" y1=\"58.35\" x2=\"274.63\" y2=\"43.05\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"290.45\" y1=\"60.61\" x2=\"293.12\" y2=\"45.49\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"307.35\" y1=\"64.36\" x2=\"311.33\" y2=\"49.52\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"323.86\" y1=\"69.56\" x2=\"329.11\" y2=\"55.13\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"339.85\" y1=\"76.19\" x2=\"346.34\" y2=\"62.27\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"352.64\" y1=\"88.61\" x2=\"362.88\" y2=\"70.88\" stroke=\"#aa8cff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"369.8\" y1=\"93.48\" x2=\"378.61\" y2=\"80.9\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"383.53\" y1=\"104.02\" x2=\"393.4\" y2=\"92.25\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"396.29\" y1=\"115.71\" x2=\"407.15\" y2=\"104.85\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"407.98\" y1=\"128.47\" x2=\"419.75\" y2=\"118.6\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"418.52\" y1=\"142.2\" x2=\"431.1\" y2=\"133.39\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"423.39\" y1=\"159.36\" x2=\"441.12\" y2=\"149.12\" stroke=\"#aa8cff\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><line x1=\"435.81\" y1=\"172.15\" x2=\"449.73\" y2=\"165.66\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"442.44\" y1=\"188.14\" x2=\"456.87\" y2=\"182.89\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"447.64\" y1=\"204.65\" x2=\"462.48\" y2=\"200.67\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"451.39\" y1=\"221.55\" x2=\"466.51\" y2=\"218.88\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/><line x1=\"453.65\" y1=\"238.71\" x2=\"468.95\" y2=\"237.37\" stroke=\"rgba(105,155,230,0.45)\" stroke-width=\"1.0\" stroke-linecap=\"round\"/>","gems":"<polygon points=\"429.08,327.7 418.12,329.54 411.68,320.48 422.64,318.64\" fill=\"none\" stroke=\"#78ebff\" stroke-width=\"1.6\"/><circle cx=\"420.38\" cy=\"324.09\" r=\"2.8\" fill=\"#ffd67d\"/><polygon points=\"327.7,429.08 318.64,422.64 320.48,411.68 329.54,418.12\" fill=\"none\" stroke=\"#78ebff\" stroke-width=\"1.6\"/><circle cx=\"324.09\" cy=\"420.38\" r=\"2.8\" fill=\"#ffd67d\"/><polygon points=\"184.3,429.08 182.46,418.12 191.52,411.68 193.36,422.64\" fill=\"none\" stroke=\"#78ebff\" stroke-width=\"1.6\"/><circle cx=\"187.91\" cy=\"420.38\" r=\"2.8\" fill=\"#ffd67d\"/><polygon points=\"82.92,327.7 89.36,318.64 100.32,320.48 93.88,329.54\" fill=\"none\" stroke=\"#78ebff\" stroke-width=\"1.6\"/><circle cx=\"91.62\" cy=\"324.09\" r=\"2.8\" fill=\"#ffd67d\"/><polygon points=\"82.92,184.3 93.88,182.46 100.32,191.52 89.36,193.36\" fill=\"none\" stroke=\"#78ebff\" stroke-width=\"1.6\"/><circle cx=\"91.62\" cy=\"187.91\" r=\"2.8\" fill=\"#ffd67d\"/><polygon points=\"184.3,82.92 193.36,89.36 191.52,100.32 182.46,93.88\" fill=\"none\" stroke=\"#78ebff\" stroke-width=\"1.6\"/><circle cx=\"187.91\" cy=\"91.62\" r=\"2.8\" fill=\"#ffd67d\"/><polygon points=\"327.7,82.92 329.54,93.88 320.48,100.32 318.64,89.36\" fill=\"none\" stroke=\"#78ebff\" stroke-width=\"1.6\"/><circle cx=\"324.09\" cy=\"91.62\" r=\"2.8\" fill=\"#ffd67d\"/><polygon points=\"429.08,184.3 422.64,193.36 411.68,191.52 418.12,182.46\" fill=\"none\" stroke=\"#78ebff\" stroke-width=\"1.6\"/><circle cx=\"420.38\" cy=\"187.91\" r=\"2.8\" fill=\"#ffd67d\"/>","diamond":"<polygon points=\"412.16,256.0 256.0,412.16 99.84,256.0 256.0,99.84\" fill=\"none\" stroke=\"#70eaff\" stroke-width=\"3.2\"/>","square":"<polygon points=\"366.42,366.42 145.58,366.42 145.58,145.58 366.42,145.58\" fill=\"none\" stroke=\"#a880ff\" stroke-width=\"3.2\"/>    <polygon points=\"372.48,256.0 338.36,338.36 256.0,372.48 173.64,338.36 139.52,256.0 173.64,173.64 256.0,139.52 338.36,173.64\" fill=\"none\" stroke=\"#91d2ff\" stroke-opacity=\"0.7\" stroke-width=\"1.6\"/>","nodes":"<circle cx=\"412.16\" cy=\"256.0\" r=\"5.5\" fill=\"#8cf5ff\"/><circle cx=\"366.42\" cy=\"366.42\" r=\"4.2\" fill=\"#c49bff\"/><circle cx=\"256.0\" cy=\"412.16\" r=\"5.5\" fill=\"#8cf5ff\"/><circle cx=\"145.58\" cy=\"366.42\" r=\"4.2\" fill=\"#c49bff\"/><circle cx=\"99.84\" cy=\"256.0\" r=\"5.5\" fill=\"#8cf5ff\"/><circle cx=\"145.58\" cy=\"145.58\" r=\"4.2\" fill=\"#c49bff\"/><circle cx=\"256.0\" cy=\"99.84\" r=\"5.5\" fill=\"#8cf5ff\"/><circle cx=\"366.42\" cy=\"145.58\" r=\"4.2\" fill=\"#c49bff\"/>","core":"<circle cx=\"256\" cy=\"256\" r=\"97\" fill=\"#080b18\" fill-opacity=\"0.92\" stroke=\"#78e4ff\" stroke-width=\"2.2\"/>","inner":"<circle cx=\"256\" cy=\"256\" r=\"69.1\" fill=\"none\" stroke=\"#a082ff\" stroke-opacity=\"0.72\" stroke-width=\"1.8\"/>    <path d=\"M 335.13 277.2 A 81.92 81.92 0 0 1 277.2 335.13\" fill=\"none\" stroke=\"#6ce6ff\" stroke-opacity=\"0.78\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>    <path d=\"M 234.8 335.13 A 81.92 81.92 0 0 1 176.87 277.2\" fill=\"none\" stroke=\"#6ce6ff\" stroke-opacity=\"0.78\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>    <path d=\"M 176.87 234.8 A 81.92 81.92 0 0 1 234.8 176.87\" fill=\"none\" stroke=\"#6ce6ff\" stroke-opacity=\"0.78\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>    <path d=\"M 277.2 176.87 A 81.92 81.92 0 0 1 335.13 234.8\" fill=\"none\" stroke=\"#6ce6ff\" stroke-opacity=\"0.78\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>    <polygon points=\"304.88,304.88 207.12,304.88 207.12,207.12 304.88,207.12\" fill=\"none\" stroke=\"#78eeff\" stroke-width=\"2.0\"/>","star":"<polygon points=\"321.28,256.0 269.58,269.58 256.0,321.28 242.42,269.58 190.72,256.0 242.42,242.42 256.0,190.72 269.58,242.42\" fill=\"#7debff\" fill-opacity=\"0.92\" stroke=\"#e1fcff\" stroke-width=\"2.2\"/>    <polygon points=\"291.84,256.0 264.15,264.15 256.0,291.84 247.85,264.15 220.16,256.0 247.85,247.85 256.0,220.16 264.15,247.85\" fill=\"#ebfdff\"/>","gold":"<circle cx=\"256\" cy=\"256\" r=\"6.6\" fill=\"#ffe091\"/>"};
+const strengthURL='https://texaor.github.io/Styrke-Plan/';
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const destinations={jp:['Renshuu','https://www.renshuu.org/'],chess:['Chess.com','https://www.chess.com/play/online'],math:['Khan Academy','https://www.khanacademy.org/math'],mental:['Mental Math','https://apps.apple.com/no/app/id1193006281'],gym:['Styrkeplan',strengthURL]};
+const phoneKeys=['jp','chess','math','mental'];
+function appLink(id){
+ const entry=destinations[id];if(!entry)return '';
+ const [name,base]=entry,addr=id==='gym'?safeURL(data.settings.url)||base:base;
+ const shortcut=ios&&phoneKeys.includes(id)&&phonePref(id)===true;
+ const native=shortcut?'shortcuts://run-shortcut?name='+encodeURIComponent('Plan '+name):'';
+ const link=(url,txt,style='')=>'<a class="btn small '+style+'" href="'+esc(url)+'" '+(url.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':'')+'>'+esc(txt)+' ↗</a>';
+ return '<div class="flow appLinks">'+(native?link(native,name,'primary'):'')+link(addr,id==='mental'?(native?'App Store':'Mental Math · App Store'):native?'Nettversjon':name,native?'':'primary')+'</div>';
+}
+function iphoneSettings(){
+ return '<details class="prefs" id="iphone"><summary>Apper på iPhone</summary><div class="form body"><small>Prøv først lenkene i planen. Hvis du havner i Safari eller App Store, kan du åpne appen via Snarveier.</small><ol class="manual"><li>Åpne Snarveier på iPhone. Trykk + og velg handlingen «Åpne app».</li><li>Velg appen. For Mental Math, velg den fra Fly Your Vision. Gi snarveien nøyaktig navnet som står under.</li><li>Slå på bryteren her når snarveien er klar. Trykk på appnavnet for å teste.</li></ol>'+phoneKeys.map(id=>'<div class="divider"><label class="duplicate"><input data-short="'+id+'" type="checkbox" '+(phonePref(id)?'checked':'')+'>Plan '+destinations[id][0]+'</label><div id="test-'+id+'">'+appLink(id)+'</div></div>').join('')+'<small>Snarveier åpner selve appen. Du velger økten der. Bryterne gjelder denne nettleseren på denne enheten.</small></div></details>'
+}
+function quickLinks(){return '<details class="panel prefs"><summary>Mine apper</summary><div class="body linkList">'+Object.keys(destinations).map(id=>'<div class="row">'+icon(defs[id]?.[1]||'math')+appLink(id)+'</div>').join('')+button('iphone','Konfigurer iPhone-snarveier','textbtn','gear')+'</div></details>'}
+
+
+function compass(n,total,large=false){
+ const p=n/total,pct=n===total?100:Math.floor(100*p),id=large?'big':'day';
+ const level=(start,end)=>Math.min(1,Math.max(0,(p-start)/(end-start)));
+ const layer=(part,start,end)=>'<g opacity="'+level(start,end)+'">'+art[part]+'</g>';
+ const drawing='<svg viewBox="0 0 512 512" aria-hidden="true" fill="none">'+art.defs+'<circle cx="256" cy="256" r="232" fill="url(#bgGrad)" opacity=".93"/><g opacity=".22">'+art.rim+art.ticks+'</g><circle cx="256" cy="256" r="239" stroke="#98ccff47" stroke-width="3"/><circle cx="256" cy="256" r="239" stroke="#8fffff" stroke-width="7" pathLength="100" stroke-dasharray="'+(p*100)+' 100" transform="rotate(-90 256 256)"/><g filter="url(#glow)">'+layer('rim',0,.22)+layer('ticks',.08,.36)+layer('gems',.32,.64)+layer('diamond',.15,.48)+layer('square',.35,.63)+layer('nodes',.48,.76)+'</g>'+art.core+'<g filter="url(#glow)">'+layer('inner',.53,.85)+'<g transform="translate(256 256) scale('+(.35+.65*level(.65,1))+') translate(-256 -256)" opacity="'+(.42+.58*p)+'">'+art.star+'</g>'+layer('gold',.94,1)+'</g></svg>';
+ return '<span class="seal '+(large?'big':'')+(p===1?' full':'')+'">'+drawing.replaceAll('bgGrad',id+'Bg').replaceAll('glow',id+'Glow')+'</span>'
+}
+function showCompass(){
+ const ids=tasks(sel),n=progress(sel);
+ popup.innerHTML='<div class="sealView"><div class="row"><h2>'+pretty(sel)+'</h2>'+ib('cancel','close','Lukk')+'</div>'+compass(n,ids.length,true)+'<h3>'+n+' av '+ids.length+' fullført</h3><small>'+(n===ids.length?'Kompasset er komplett.':'Hver oppgave tenner flere detaljer. Ved 100 % lyser stjernen i gull.')+'</small><div class="body">'+ids.map(id=>button('locate',icon(checked(sel,id)?'tick':defs[id]?.[1]||'pen')+'<span>'+esc(title(id))+'</span>'+icon('next'),'detail flex','',id)).join('')+'</div></div>';popup.showModal()
+}
+const stretches=[
+ ['Legg','Støtt hendene mot en vegg. Sett {side} fot bak, hold bakre kne strakt og hælen i gulvet. Bøy fremre kne litt.'],
+ ['Bakside lår','Ligg på ryggen med én fot i gulvet. Løft {side} bein og støtt bak låret med hendene. Før beinet rolig mot deg til det strekker lett.'],
+ ['Sete','Ligg på ryggen med bøyde knær. Legg {side} ankel over motsatt lår. Ta tak bak det andre låret og trekk det rolig mot deg.'],
+ ['Forside lår','Ligg på {motsatt} side. Bøy øverste kne og hold i {side} fot hvis du når den. Før hælen forsiktig mot setet. Hold knærne samlet.']
+];
+const safeStretch='Etter økten eller 5–10 min lett oppvarming. Pust rolig. Kjenn et lett drag uten å gynge. Stopp ved smerte og hopp over det som ikke passer.';
+let stepIndex=0,holdUntil=0,holdLeft=20,stepDay='',skips=0;
+function stretchGuide(){
+ const [name,how]=stretches[Math.floor(stepIndex/2)],side=stepIndex%2?'venstre':'høyre';
+ popup.innerHTML='<div class="form guide"><div class="row"><small>Bevegelighet · '+(stepIndex+1)+' / 8</small>'+ib('cancel','close','Avslutt')+'</div><progress max="8" value="'+(stepIndex+1)+'"></progress><h2>'+name+' · '+side+'</h2><p>'+how.replace('{side}',side).replace('{motsatt}',stepIndex%2?'høyre':'venstre')+'</p><small>'+safeStretch+'</small><strong id="hold" role="timer">'+holdLeft+' s</strong>'+button('hold',holdLeft?'Start når du er klar':'Neste','btn primary')+'<div class="row">'+button('restartHold','Start på nytt','textbtn')+button('skipHold','Hopp over','textbtn')+'</div></div>'
+}
+function countHold(){
+ if(!holdUntil||!popup.open||!$('hold'))return;
+ holdLeft=Math.max(0,Math.ceil((holdUntil-Date.now())/1000));$('hold').textContent=holdLeft+' s';
+ if(!holdLeft){holdUntil=0;$('hold').textContent='Slipp rolig';popup.querySelector('[data-act=hold]').textContent=stepIndex===7?'Avslutt runden':stepIndex%2?'Neste øvelse':'Bytt side'}
+}
+setInterval(countHold,200)
+function advance(skip){
+ if(skip)skips++;
+ holdUntil=0;holdLeft=20;
+ if(++stepIndex<8){stretchGuide();popup.scrollTop=0;return}
+ popup.innerHTML='<div class="form"><h2>Runden er ferdig</h2><p>'+ (8-skips)+' av 8 strekk med klokken. '+pretty(stepDay)+'.</p>'+ (skips<8?button('stretchDone','Registrer bevegelighet','btn primary','tick'):'')+button('cancel','Lukk uten å registrere')+'</div>'
+}
+function mobilityPlanned(k){return D(k).stretchPlan??(k>=data.settings.stretchFrom&&[0,2,4].includes(day(k)))}
+function mobilityWeek(){
+ let a=week(sel);
+ return '<section class="panel"><div class="row"><h3>Bevegelighet</h3><small>'+a.filter(k=>checked(k,'mob')).length+' økter denne uken</small></div><small>Trykk for å velge tøydager denne uken. Fullførte økter beholdes.</small><div class="mobdays">'+a.map((k,i)=>'<button aria-label="'+days[i]+' '+pretty(k)+'" aria-pressed="'+mobilityPlanned(k)+'" data-act="mobday" data-arg="'+k+'" '+(checked(k,'mob')?'disabled':'')+'>'+days[i].slice(0,3)+(checked(k,'mob')?' ✓':'')+'</button>').join('')+'</div>'+(!mobilityPlanned(sel)?button('addMob','Legg til på valgt dag','textbtn','add'):'')+'</section>'
+}
+function customEdit(id){
+ let item=D(sel).custom.find(t=>t.id===id);
+ popup.innerHTML='<form class="form"><h2>Endre oppgave</h2><label>Navn<input required name="label" maxlength="80" value="'+esc(item.name)+'"></label><label>Dato<input required type="date" name="when" value="'+sel+'"></label><label class="flex duplicate"><input type="checkbox" name="copy"> Behold originalen og lag en kopi</label><div class="row">'+button('cancel','Avbryt')+'<button class="btn primary">Lagre</button></div></form>';
+ popup.querySelector('form').onsubmit=e=>{e.preventDefault();let f=e.target.elements,k=f.when.value,name=f.label.value.trim(),copy=f.copy.checked;if(!goodDate(k)||!name)return;
+ if(!copy&&k===sel)item.name=name;
+ else{let uid='x'+Date.now();(write(k).custom??=[]).push({id:uid,name});if(!copy){toggle(k,uid,checked(sel,id));write(sel).custom=D(sel).custom.filter(t=>t.id!==id);if(D(sel).done)delete D(sel).done[id]}}
+ sel=k;opened='';popup.close();save();render()};popup.showModal()
+}
+
+
+paths.mob='M12 3a2 2 0 1 0 .01 0M4 6l8 4 8-4M12 10v5M5 21l7-6 7 6';
 const defs={
- gym:['Styrketrening','gym','#def1e7','#156753','Følg den eksisterende styrkeplanen. Logg løftene der. Her krysser du bare av økten, eller importerer en sikkerhetskopi under Innstillinger.'],
+ mob:['Bevegelighet','mob','#f4e8fa','#764099',safeStretch],
+ gym:['Styrketrening','gym','#def1e7','#156753','Følg dagens økt i Styrkeplan, også ved justeringer. Logg løftene der. Hent deretter fullførte dager her hvis begge appene bruker samme nettleser.'],
  jp:['Japansk','book','#ffebe2','#b55034','Ta dagens repetisjoner i Renshuu, gjerne fordelt utover dagen. Når køen vokser, ta en pause fra nye ord. Prøv å bruke ett kjent ord i en egen setning.','https://www.renshuu.org/','Åpne Renshuu'],
- anki:['Anki','cards','#eeeafa','#6a51a6','Repeter kort som allerede er i omløp. Vent med nye fagkort hvis det er mye å gjøre. Har du overskudd, lag en historie av tre kjente tallpar og skriv sifrene fra minnet.'],
+ anki:['Anki på PC','cards','#eeeafa','#6a51a6','Repeter kort som allerede er i omløp. Vent med nye fagkort hvis det er mye å gjøre. Har du overskudd, lag en historie av tre kjente tallpar og skriv sifrene fra minnet.'],
  sleep:['Kveldsrutine','moon','#e6edff','#3d5dac','Ta vare på lesetiden. Sett bokmerke når du skal runde av, og legg iPaden til lading utenfor soverommet. Før eventuell faktisk leggetid i dagsloggen.'],
- math:['Matematikk','math','#fcefd3','#99620d','Tegn et snitt av røret og bruk samme måleenhet for alle lengder. Forklar løsningen med egne ord.','https://www.khanacademy.org/math','Khan Academy'],
+ math:['Matematikk','math','#fcefd3','#99620d','Start med 3 minutter i Mental Math fra Fly Your Vision. Velg prosent eller brøk og se på feilene. Prøv deretter oppgaven under. Tegn et snitt av røret og bruk samme måleenhet for alle lengder. Forklar løsningen med egne ord.','https://www.khanacademy.org/math','Khan Academy'],
  chess:['Sjakk','chess','#e8edf8','#365e8d','Spill ett rapidparti. Finn en stilling du var usikker på før analysen. Vurder to trekk og motstanderens beste svar. Sjekk med Game Review og noter én ting du vil huske.','https://www.chess.com/play/online','Spill på Chess.com'],
  review:['Ukesjekk','checklist','#fbefd7','#9a680d','Se tilbake på søvn, fritid og repetisjoner. Velg én endring for neste uke.'],
 };
-const training=['Markløft, smalbenk og terskelløp','','Overkropp og intervaller','','Knebøy, benkpress og rolig løp'];
+const training=['Markløft, smalbenk og terskel · 3 × 5 min','','Dips og intervaller · 4 × 3 min','','Knebøy, benkpress og sone 2'];
 const extraIds=['math','chess'];
 function tasks(k){
  let d=day(k),a=training[d]||D(k).imported?['gym']:[];
  a.push('jp','anki');
  extraIds.forEach((id,i)=>{if((W(k)[id]??[1,3][i])===d)a.push(id)});
- if(d===6)a.push('review');
+ if(mobilityPlanned(k)||checked(k,'mob'))a.push('mob');if(d===6)a.push('review');
  return a.concat((D(k).custom||[]).map(x=>x.id),'sleep');
 }
 function title(id,k=sel){return defs[id]?.[0]||D(k).custom?.find(x=>x.id===id)?.name||'Egen oppgave'}
 const checked=(k,id)=>!!D(k).done?.[id],progress=k=>tasks(k).filter(id=>checked(k,id)).length;
-function sub(id){return {gym:training[day(sel)]||'Importert økt',jp:'Renshuu · Dagens repetisjoner',anki:'Repetisjoner og tallbilder',sleep:'Legg bort iPad '+data.settings.stop+' · Lys av '+data.settings.bed,math:'Volum og måleenheter',chess:'Rapid og analyse',review:'Velg én endring for neste uke'}[id]||'Egen oppgave'}
+function sub(id){return {mob:'Etter oppvarming · 4 øvelser',gym:training[day(sel)]||'Importert økt',jp:'Renshuu · Dagens repetisjoner',anki:'Repetisjoner og tallbilder',sleep:'Legg bort iPad '+data.settings.stop+' · Lys av '+data.settings.bed,math:'Hoderegning og praktisk matte',chess:'Rapid og analyse',review:'Velg én endring for neste uke'}[id]||'Egen oppgave'}
 function field(label,k,v='',type='text',attrs=''){return '<label class="field">'+label+'<input '+attrs+' type="'+type+'" data-bind="'+k+'" value="'+esc(v)+'"></label>'}
 function area(label,k,v,hint=''){return '<label class="field">'+label+'<textarea rows="2" maxlength="1800" data-bind="'+k+'" placeholder="'+esc(hint)+'">'+esc(v)+'</textarea></label>'}
 function select(label,k,v,vs){return '<label class="field">'+label+'<select data-bind="'+k+'"><option value="">Velg</option>'+vs.map(t=>'<option '+(t===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
@@ -177,20 +269,20 @@ function challenge(){
 }
 function card(id){
  const cfg=defs[id]||['','pen','#ebf2ed','#35685d','Legg eventuelle detaljer i dagsloggen.'],ok=checked(sel,id),exp=opened===id;
- let url=id==='gym'?safeURL(data.settings.url):cfg[5];
- let details='<p>'+cfg[4]+'</p>'+(id==='math'?challenge():'');
- if(id==='gym'&&!url)details+=button('settings','Legg inn lenke til styrkeappen','textbtn');
- if(url)details+='<a class="btn small" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+(cfg[6]||'Åpne styrkeplanen')+' ↗</a>';
+ let details='<p>'+cfg[4]+'</p>'+appLink(id);
+ if(id==='math')details+=appLink('mental')+challenge();
+ if(id==='mob')details+=button('guide','Start tøyerunde','btn primary','mob')+'<a class="btn small" target="_blank" rel="noopener noreferrer" href="https://www.nhs.uk/live-well/exercise/how-to-stretch-after-exercising/">Se øvelsene hos NHS ↗</a>';
+ if(id==='gym')details+=button('localGym','Hent fullførte økter','textbtn','checklist');
  if(id==='review')details+=button('review','Gå til ukesjekk','btn small');
  if(extraIds.includes(id)&&!ok)details+='<div class="flow body">'+button('move','Flytt økt','btn small','calendar',id)+button('skip','Stå over denne uken','btn small','',id)+'</div>';
- if(!defs[id])details+=button('remove','Fjern oppgave','btn small','close',id);
+ if(!defs[id])details+=button('customEdit','Endre, flytt eller kopier','btn small','pen',id)+button('remove','Fjern oppgave','btn small','close',id);
  if(['jp','anki','math','chess'].includes(id))details+=(!session&&sel===today()?button('start','Start fokusøkt','btn small primary','',id):'')+'<div class="body">'+field('Faktisk tidsbruk i minutter (valgfritt)','d.min_'+id,D(sel)['min_'+id],'number','min="0" max="1440"')+'</div>';
  return '<article class="task '+(ok?'done':'')+'"><div class="item"><button class="open" data-act="expand" data-arg="'+id+'" aria-expanded="'+exp+'"><span class="tile" style="--tint:'+cfg[2]+';--tone:'+cfg[3]+'">'+icon(cfg[1])+'</span><span class="stretch"><strong>'+esc(title(id))+'</strong><small>'+esc(sub(id))+'</small></span>'+icon('down')+'</button><button data-act="tick" data-arg="'+id+'" class="check" role="checkbox" aria-label="'+esc(title(id))+'" aria-checked="'+ok+'">'+(ok?icon('tick'):'')+'</button></div>'+(exp?'<div class="info">'+details+'</div>':'')+'</article>'
 }
 function hero(){
  let num=progress(sel),all=tasks(sel).length;
  let t=date(shift(monday(sel),3)),wk=1+Math.round((date(monday(sel))-date(monday(key(new Date(t.getFullYear(),0,4,12)))))/604800000);
- return '<section class="hero"><canvas aria-hidden="true" id="mountains" style="object-fit:cover;object-position:67% center"></canvas><div class="tag">'+(sel===today()?'I dag':'Uke '+wk)+' &nbsp; / &nbsp; '+pretty(sel)+' '+date(sel).getFullYear()+'</div><h1>'+days[day(sel)]+'</h1><div class="flex">'+num+' av '+all+' fullført</div>'+jump()+'<div class="orbit"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><g stroke="#a3e8ff" opacity=".7"><circle cx="80" cy="80" r="76" stroke-dasharray="1 5"/><path d="M80 5 155 80 80 155 5 80Z" stroke="#bbadff"/><circle cx="80" cy="80" r="67"/><path d="M80 0v18M0 80h18M80 142v18M142 80h18" stroke-width="2"/></g><circle cx="80" cy="80" r="56" stroke="#bfdcff36" stroke-width="6"/><circle cx="80" cy="80" r="56" stroke="#8dfafa" stroke-width="6" stroke-linecap="round" transform="rotate(-90 80 80)" pathLength="100" stroke-dasharray="'+100*num/all+' 100"/><path fill="#bcfaff" d="M80 33l2 9 9 2-9 2-2 9-2-9-9-2 9-2Z"/></svg><b>'+Math.round(100*num/all)+'%</b></div></section>'
+ return '<section class="hero"><canvas aria-hidden="true" id="mountains" style="object-fit:cover;object-position:67% center"></canvas><div class="tag">'+(sel===today()?'I dag':'Uke '+wk)+' &nbsp; / &nbsp; '+pretty(sel)+' '+date(sel).getFullYear()+'</div><h1>'+days[day(sel)]+'</h1><div class="flex">'+num+' av '+all+' fullført</div>'+jump()+'<button class="orbit" data-act="seal" aria-label="Vis kompass, '+num+' av '+all+' fullført">'+compass(num,all)+'<span class="percent">'+(num===all?100:Math.min(99,Math.round(100*num/all)))+'%</span></button></section>'
 }
 function jump(){let id=tasks(sel).find(i=>!checked(sel,i));return id?button('jump','<span>Neste · '+esc(title(id))+'</span>'+icon('next'),'jump','',id):button('review','Alt fullført · Se oversikt','jump')}
 function bars(a){return '<div class="chart7">'+a.map((k,i)=>button('select','<span>'+progress(k)+'/'+tasks(k).length+'</span><span class="bar7"><i style="height:'+100*progress(k)/tasks(k).length+'%"></i></span><small>'+days[i].slice(0,3)+'</small>','','',k)).join('')+'</div>'}
@@ -210,30 +302,30 @@ function spare(){
 }
 function overview(){
  const ids=tasks(sel),old=W(shift(sel,-7)).adjust;
- return hero()+weekBar()+'<div class="grid"><div class="stack"><section class="panel"><div class="row"><h2>Dagens plan</h2>'+button('add','Legg til','textbtn','add')+'</div>'+ids.map(card).join('')+extraIds.filter(id=>W(sel)[id]===-1).map(id=>button('restore','Legg tilbake '+title(id).toLowerCase()+' i dag','btn small body','add',id)).join('')+'</section><section class="panel"><div class="row"><h3>Ukens fokus</h3>'+button('review','Ukesjekk','textbtn','checklist')+'</div><p>'+esc(old||'Prioriter søvn før jobb. På tunge dager kan du flytte læringsøkten og vente med nye kort.')+'</p></section>'+spare()+'</div><div class="stack">'+log()+'<section class="panel"><div class="row"><h3>Velg dato</h3>'+button('today','I dag','btn small tagbtn')+'</div><input aria-label="Gå til dato" type="date" id="choose" value="'+sel+'"></section></div></div>'
+ return hero()+weekBar()+'<div class="grid"><div class="stack"><section class="panel"><div class="row"><h2>Dagens plan</h2>'+button('add','Legg til','textbtn','add')+'</div>'+ids.map(card).join('')+extraIds.filter(id=>W(sel)[id]===-1).map(id=>button('restore','Legg tilbake '+title(id).toLowerCase()+' i dag','btn small body','add',id)).join('')+'</section><section class="panel"><div class="row"><h3>Ukens fokus</h3>'+button('review','Ukesjekk','textbtn','checklist')+'</div><p>'+esc(old||'Prioriter søvn før jobb. På tunge dager kan du flytte læringsøkten og vente med nye kort.')+'</p></section>'+mobilityWeek()+spare()+'</div><div class="stack">'+log()+quickLinks()+'<section class="panel"><div class="row"><h3>Velg dato</h3>'+button('today','I dag','btn small tagbtn')+'</div><input aria-label="Gå til dato" type="date" id="choose" value="'+sel+'"></section></div></div>'
 }
 function stat(v,t){return '<div class="stat"><b class="number">'+v+'</b><small>'+t+'</small></div>'}
 function sum(keys){
  let avg=k=>{let a=keys.map(d=>D(d)[k]).filter(x=>x!=null&&x!==''&&Number.isFinite(+x));return a.length?(a.reduce((s,x)=>s+Number(x),0)/a.length).toLocaleString('nb-NO',{maximumFractionDigits:1}):'–'};
  let count=id=>keys.filter(k=>checked(k,id)).length;
  let totals=['jp','anki','math','chess'].map(id=>{let a=keys.map(k=>D(k)['min_'+id]).filter(x=>x!==''&&x!=null);return '<div class="row detail"><span>'+defs[id][0]+'</span><b>'+count(id)+' økter'+(a.length?' · '+a.reduce((s,x)=>s+Number(x),0)+' min':'')+'</b></div>'}).join('');
- return '<div class="two">'+stat(avg('hours'),'Søvn i snitt (t)')+stat(avg('energy'),'Energi i snitt / 5')+stat(count('gym'),'Treningsøkter')+stat(count('sleep'),'Kveldsrutiner')+'</div><div class="body">'+totals+'</div><small class="body">Snitt og tidsbruk beregnes fra utfylte felt. En strek betyr at data mangler.</small>'
+ return '<div class="two">'+stat(avg('hours'),'Søvn i snitt (t)')+stat(avg('energy'),'Energi i snitt / 5')+stat(count('gym'),'Treningsøkter')+stat(count('sleep'),'Kveldsrutiner')+stat(count('mob'),'Bevegelighet')+stat(keys.reduce((n,k)=>n+['jp','anki','math','chess'].reduce((a,id)=>a+(Number(D(k)['min_'+id])||0),0),0),'Læring (min)')+'</div><div class="body">'+totals+'</div><small class="body">Snitt og tidsbruk beregnes fra utfylte felt. En strek betyr at data mangler.</small>'
 }
 function review(){
  let w=W(sel),a=week(sel),m=M(sel),dates=Array.from({length:new Date(date(sel).getFullYear(),date(sel).getMonth()+1,0).getDate()},(_,i)=>shift(month(sel)+'-01',i));
- let hist=dates.filter(k=>progress(k)||D(k).note||D(k).hours||D(k).energy||D(k).bed).reverse();
- return '<div class="row toolbar"><h2>'+pretty(a[0])+' – '+pretty(a[6])+' '+date(a[6]).getFullYear()+'</h2><div class="flex">'+ib('back','prev','Forrige uke')+button('today','Denne uken','btn')+ib('next','next','Neste uke')+'</div></div><div class="grid between"><section class="panel stack"><h2>Uken i tall</h2>'+bars(a)+'<div>'+sum(a)+'</div></section><section class="panel form"><h2>Ukesjekk</h2>'+select('Repetisjonskø','w.queue',w.queue,['Mindre','Uendret','Større'])+select('Fikk du nok fritid?','w.free',w.free,['Ja','Delvis','Nei'])+area('Hva fungerte?','w.win',w.win)+area('Én endring til neste uke','w.adjust',w.adjust,'Vises under neste ukes fokus')+button('finish','Fullfør ukesjekk','btn primary','tick')+'</section></div><div class="grid"><section class="panel stack"><h2>'+cap(fmt(sel,{month:'long',year:'numeric'}))+'</h2><div>'+sum(dates)+'</div><h3>Historikk</h3><div>'+(hist.map(k=>'<button class="detail" data-act="select" data-arg="'+k+'">'+pretty(k)+' · '+progress(k)+' av '+tasks(k).length+' fullført<small>'+esc(D(k).note)+'</small></button>').join('')||'<small>Ingen registreringer denne måneden.</small>')+'</div></section><section class="panel form"><h2>Månedssjekk</h2>'+area('Sammenlignbart løft og kroppskontroll','m.lift',m.lift)+area('Matte, japansk og sjakk i praksis','m.learn',m.learn)+area('Hva tar du med til neste måned?','m.next',m.next)+'<span class="save" id="saved"></span></section></div>'
+ let hist=dates.filter(k=>progress(k)||['jp','anki','math','chess'].some(id=>Number(D(k)['min_'+id])>0)||D(k).note||D(k).hours||D(k).energy||D(k).bed).reverse();
+ return '<div class="row toolbar"><h2>'+pretty(a[0])+(a[0].slice(0,4)!==a[6].slice(0,4)?' '+a[0].slice(0,4):'')+' – '+pretty(a[6])+' '+date(a[6]).getFullYear()+'</h2><div class="flex">'+ib('back','prev','Forrige uke')+button('today','Denne uken','btn')+ib('next','next','Neste uke')+'</div></div><div class="grid between"><section class="panel stack"><h2>Uken i tall</h2>'+bars(a)+'<div>'+sum(a)+'</div></section><section class="panel form"><h2>Ukesjekk</h2>'+select('Repetisjonskø','w.queue',w.queue,['Mindre','Uendret','Større'])+select('Fikk du nok fritid?','w.free',w.free,['Ja','Delvis','Nei'])+area('Hva fungerte?','w.win',w.win)+area('Én endring til neste uke','w.adjust',w.adjust,'Vises under neste ukes fokus')+button('finish','Fullfør ukesjekk','btn primary','tick')+'</section></div><div class="grid"><section class="panel stack"><h2>'+cap(fmt(sel,{month:'long',year:'numeric'}))+'</h2><div>'+sum(dates)+'</div><h3>Historikk</h3><div>'+(hist.map(k=>'<button class="detail" data-act="select" data-arg="'+k+'">'+pretty(k)+' · '+progress(k)+' av '+tasks(k).length+' fullført<small>'+esc(D(k).note)+'</small></button>').join('')||'<small>Ingen registreringer denne måneden.</small>')+'</div></section><section class="panel form"><h2>Månedssjekk</h2>'+area('Sammenlignbart løft og kroppskontroll','m.lift',m.lift)+area('Matte, japansk og sjakk i praksis','m.learn',m.learn)+area('Hva tar du med til neste måned?','m.next',m.next)+'<span class="save" id="saved"></span></section></div>'
 }
 
 function settings(){
- return '<div class="grid"><section class="panel form"><h2>Innstillinger</h2>'+field('Lenke til din styrkeapp','s.url',data.settings.url,'url','placeholder="https://…"')+'<small>Lim inn adressen til appen du trener med. Den åpnes fra dagens styrkeøkt.</small><div class="two">'+field('Legg bort iPad','s.stop',data.settings.stop,'time')+field('Lys av','s.bed',data.settings.bed,'time')+'</div><small>Klokkeslett vises i planen. Appen sender ingen varsler.</small><span class="save" id="saved"></span>'+button('plan','Tilbake til planen','btn primary')+'</section><section class="panel form"><h2>Data og sikkerhetskopi</h2><p>Loggen lagres i denne nettleseren. Eksporter før du bytter enhet, flytter filen eller sletter nettleserdata.</p>'+button('export','Last ned sikkerhetskopi','btn primary')+button('import','Gjenopprett sikkerhetskopi','btn')+'<div class="divider"></div><h3>Styrkeplan v8</h3><p>Hent datoer markert som fullført i en JSON-eksport. Løft, vekt og notater blir igjen i styrkeappen.</p>'+button('strength','Importer treningsdager','btn','gym')+'<input hidden style="display:none" type="file" id="file" accept=".json,application/json"></section></div>'
+ return '<div class="grid"><section class="panel form"><h2>Innstillinger</h2>'+field('Lenke til din styrkeapp','s.url',data.settings.url,'url','placeholder="https://texaor.github.io/Styrke-Plan/"')+'<small>La feltet stå tomt for Styrkeplan v8.7 på texaor.github.io.</small><div id="gymLink">'+appLink('gym')+'</div>'+iphoneSettings()+'<div class="two">'+field('Legg bort iPad','s.stop',data.settings.stop,'time')+field('Lys av','s.bed',data.settings.bed,'time')+'</div><small>Klokkeslett vises i planen. Appen sender ingen varsler.</small><span class="save" id="saved"></span>'+button('plan','Tilbake til planen','btn primary')+'</section><section class="panel form"><h2>Data og sikkerhetskopi</h2><p>Loggen lagres i denne nettleseren. Eksporter før du bytter enhet, flytter filen eller sletter nettleserdata.</p>'+button('export','Last ned sikkerhetskopi','btn primary')+button('import','Gjenopprett sikkerhetskopi','btn')+'<div class="divider"></div><h3>Styrkeplan v8</h3><p>Hent fullførte dager fra samme nettleser eller en sikkerhetskopi. Plan kopierer bare datoene, hopper over sykedager og endrer aldri styrkeappen.</p>'+button('localGym','Hent fra denne nettleseren','btn','checklist')+button('strength','Importer treningsdager','btn','gym')+'<input hidden style="display:none" type="file" id="file" accept=".json,application/json"></section></div>'
 }
 
 let session=null
-try{let x=JSON.parse(localStorage.getItem('plan.focus'));if(x&&goodDate(x.k)&&['jp','anki','math','chess'].includes(x.id)&&Number.isFinite(x.start))session=x}catch{}
+try{let x=JSON.parse(localStorage.getItem('plan.focus'));if(x&&goodDate(x.k)&&['jp','anki','math','chess'].includes(x.id)&&Number.isFinite(x.start)&&(!x.paused||Number.isFinite(x.paused)))session=x}catch{}
 function persist(){try{localStorage.setItem('plan.focus',JSON.stringify(session))}catch{toast('Klokken varer bare mens siden er åpen')}}
-function elapsed(){return Math.max(0,Math.floor((Date.now()-session.start)/1000))}
-function clock(){if(!session)return '';return '<aside class="clock"><div><small>'+title(session.id)+' · '+pretty(session.k)+'</small><b id="elapsed"></b></div><div class="flex">'+button('stop','Avslutt og logg','btn small primary')+button('discard','Forkast','btn small')+'</div></aside>'}
+function elapsed(){return Math.max(0,Math.floor(((session.paused||Date.now())-session.start)/1000))}
+function clock(){if(!session)return '';return '<aside class="clock"><div><small>'+title(session.id)+' · '+pretty(session.k)+'</small><b id="elapsed"></b></div><div class="flex">'+button('pauseFocus',session.paused?'Fortsett':'Pause','btn small')+button('stop','Avslutt og logg','btn small primary')+button('discard','Forkast','btn small')+'</div></aside>'}
 function updateClock(){if(session&&$('elapsed')){let n=elapsed();$('elapsed').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}}
 setInterval(updateClock,1000)
 function render(){
@@ -246,6 +338,7 @@ function validate(x){
  if(!obj(x)||x.version!==1||!['days','weeks','months','settings'].every(n=>obj(x[n])))bad();
  const clean=initial();
  for(let k of ['url','bed','stop']){if(typeof x.settings[k]!=='string')bad();clean.settings[k]=x.settings[k]}
+ if(goodDate(x.settings.stretchFrom))clean.settings.stretchFrom=x.settings.stretchFrom;
  for(const group of ['days','weeks','months']){
  for(const [k,v] of Object.entries(x[group])){
  if(!goodDate(group==='months'?k+'-01':k)||!obj(v))bad();
@@ -258,6 +351,7 @@ function validate(x){
  if(!obj(val)||!Object.keys(val).every(t=>Object.hasOwn(defs,t)||/^x\d+$/.test(t)))bad();z.done=val
  }else if(group==='weeks'&&extraIds.includes(n)){
  if(!Number.isInteger(val)||val< -1||val>6)bad();z[n]=val
+ }else if(group==='days'&&n==='stretchPlan'&&typeof val==='boolean'){z[n]=val
  }else if(['hours','energy','bed','note','min_jp','min_anki','min_math','min_chess','imported','queue','free','win','adjust','lift','learn','next'].includes(n)&&['string','number','boolean'].includes(typeof val))z[n]=val;
  else bad();
  }}}
@@ -265,11 +359,11 @@ function validate(x){
 }
 function toggle(k,id,on){let v=write(k);(v.done??={})[id]=on}
 let mode='';
-async function loadFile(f){
+async function loadFile(f,local=false){
  try{
  if(!f)return;if(f.size>8e6)throw Error();
- const x=JSON.parse(await f.text());
- if(mode==='strength'){
+ const x=JSON.parse(local?f:await f.text());
+ if(local||mode==='strength'){
  if(x?.version!==8||!x.done||typeof x.done!=='object'||!x.liftLogs)throw Error();
  let list=Object.keys(x.done).filter(k=>goodDate(k)&&x.done[k]===true&&x.dayMode?.[k]!=='sick'&&!checked(k,'gym'));
  if(!list.length)return toast('Ingen nye treningsdager funnet.');
@@ -279,10 +373,13 @@ async function loadFile(f){
  const copy=validate(x);if(!confirm('Erstatte hele loggen på denne enheten med sikkerhetskopien?'))return;
  data=copy;blocked=false;
  }
- save();render();toast('Import fullført')
+ save();render();if(!$('err').textContent)toast('Import fullført')
  }catch{toast('Kunne ikke lese denne filen. Sjekk type og versjon.')}
 }
 const popup=$('popup');
+popup.addEventListener('close',()=>{holdUntil=0;popup.innerHTML=''});
+function phonePref(id){try{return localStorage.getItem('plan.ios.'+id)==='on'}catch{return false}}
+
 function editModal(id){
  const move=id!=='add';
  popup.innerHTML='<form class="form"><h2>'+(move?'Flytt '+title(id):'Ny oppgave')+'</h2>'+(move?'<label>Velg dag denne uken<select name="val">'+week(sel).map((k,i)=>'<option value="'+i+'" '+(sel===k?'selected':'')+'>'+days[i]+' '+pretty(k)+'</option>').join('')+'</select></label>':'<label>Oppgave for '+pretty(sel)+'<input name="val" required maxlength="80" placeholder="For eksempel balansetrening"></label>')+'<div class="row">'+button('cancel','Avbryt')+'<button class="btn primary">Lagre</button></div></form>';
@@ -297,9 +394,12 @@ document.addEventListener('input',e=>{
  let [scope,k]=b.split('.');if(!el.validity.valid||((k==='stop'||k==='bed')&&!el.value)){if($('saved'))$('saved').textContent='Sjekk feltet';return}
  if(scope==='s'&&k==='url'&&el.value&&!safeURL(el.value)){if($('saved'))$('saved').textContent='Bruk en https-adresse';return}
  let z=scope==='s'?data.settings:scope==='w'?(data.weeks[monday(sel)]??={}):scope==='m'?(data.months[month(sel)]??={}):write(sel);
- z[k]=el.value;save();if($('saved'))$('saved').textContent=$('err').textContent?'':'Lagret lokalt';
+ z[k]=el.value;if(scope==='s'&&k==='url')$('gymLink').innerHTML=appLink('gym');save();if($('saved'))$('saved').textContent=$('err').textContent?'':'Lagret lokalt';
 });
 document.addEventListener('change',e=>{
+ if(e.target.dataset.short){const id=e.target.dataset.short;
+ try{localStorage.setItem('plan.ios.'+id,e.target.checked?'on':'off');$('test-'+id).innerHTML=appLink(id);toast('Lagret på denne enheten')}catch{e.target.checked=!e.target.checked;toast('Kunne ikke lagre')}}
+
  if(e.target.id==='choose'&&goodDate(e.target.value)){sel=e.target.value;opened='';render()}
  if(e.target.id==='file'){loadFile(e.target.files[0]);e.target.value=''}
 });
@@ -307,13 +407,31 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  let {act:a,arg:v}=b.dataset,prev=opened;opened='';
  switch(a){
+ case 'seal':opened=prev;return showCompass();
+ case 'locate':popup.close();opened=v;render();document.querySelector('.open[aria-expanded=true]')?.scrollIntoView({block:'center'});return;
+ case 'guide':stepDay=sel;stepIndex=skips=holdUntil=0;holdLeft=20;stretchGuide();popup.showModal();return;
+ case 'hold':if(holdLeft===0)return advance(false);
+ if(holdUntil){countHold();holdUntil=0;if(holdLeft)b.textContent='Fortsett'}else{holdUntil=Date.now()+holdLeft*1000;b.textContent='Pause'}return;
+ case 'restartHold':holdLeft=20;holdUntil=0;return stretchGuide();
+ case 'skipHold':return advance(true);
+ case 'stretchDone':toggle(stepDay,'mob',true);write(stepDay).stretchPlan=true;popup.close();save();break;
+ case 'mobday':if(checked(v,'mob'))return;write(v).stretchPlan=!mobilityPlanned(v);save();break;
+ case 'addMob':write(sel).stretchPlan=true;save();opened='mob';render();document.querySelector('.open[aria-expanded=true]')?.scrollIntoView({block:'center'});return;
+ case 'customEdit':return customEdit(v);
+ case 'iphone':tab='settings';render();$('iphone').open=true;$('iphone').scrollIntoView({block:'start'});return;
+ case 'localGym':{let raw;try{raw=localStorage.getItem('styrkeplan-v8')}catch{}
+ if(!raw)return toast('Ingen styrkelogg her. Importer en kopi i Innstillinger.');
+ return loadFile(raw,true)}
+ case 'pauseFocus':if(!session)return;
+ if(session.paused){session.start+=Date.now()-session.paused;delete session.paused}else session.paused=Date.now();persist();opened=prev;break;
+
  case 'theme':theme(!themeRoot.classList.contains('dark'));try{localStorage.setItem('plan.theme',themeRoot.classList.contains('dark')?'dark':'light')}catch{}opened=prev;break;
  case 'jump':opened=v;render();document.querySelector('.open[aria-expanded=true]')?.scrollIntoView({block:'center'});return;
  case 'start':session={k:sel,id:v,start:Date.now()};persist();window.scrollTo(0,0);break;
  case 'discard':if(!confirm('Forkaste fokusøkten uten å logge tiden?'))return;session=null;persist();break;
  case 'stop':{if(!session)return;let n=Math.round(elapsed()/60),k=session.k,p='min_'+session.id,total=Number(D(k)[p]||0)+n;
  if(!confirm('Legge til '+n+' min på '+title(session.id)+' den '+pretty(k)+'?'))return;
- if(total>1440){toast('For lang økt. Før tiden manuelt.');return}
+ if(!Number.isFinite(total)||total>1440){toast('For lang økt. Før tiden manuelt.');return}
  if(n){write(k)[p]=String(total);save();if($('err').textContent)return}
  session=null;persist();toast(n?n+' min lagt til':'Avsluttet uten å legge til tid');break}
 
@@ -322,8 +440,8 @@ document.addEventListener('click',e=>{
  case 'energy':write(sel).energy=+D(sel).energy===+v?'':v;save();break;
  case 'skip':(data.weeks[monday(sel)]??={})[v]=-1;save();toast('Økten er tatt ut denne uken');break;
  case 'restore':(data.weeks[monday(sel)]??={})[v]=day(sel);save();break;
- case 'remove':if(!confirm('Fjerne denne oppgaven?'))return;write(sel).custom=D(sel).custom.filter(t=>t.id!==v);if(D(sel).done)delete D(sel).done[v];save();break;
- case 'select':sel=v;tab='plan';break;
+ case 'remove':if(!confirm('Fjerne denne oppgaven?')){opened=prev;return}write(sel).custom=D(sel).custom.filter(t=>t.id!==v);if(D(sel).done)delete D(sel).done[v];save();break;
+ case 'select':if(tab==='review')window.scrollTo(0,0);sel=v;tab='plan';break;
  case 'todayplan':tab='plan';sel=today();break;
  case 'today':sel=today();break;
  case 'next':case 'back':sel=shift(sel,a==='next'?7:-7);break;
@@ -337,9 +455,10 @@ document.addEventListener('click',e=>{
  default:return;
  }
  render()
+ if((a==='tick'&&checked(sel,v))||a==='stretchDone')document.querySelector('.orbit')?.classList.add('lit')
 });
 let last=today();function midnight(){if(last!==today()&&!popup.open&&!document.activeElement.matches('input,textarea,select')){if(sel===last)sel=today();last=today();render()}}
-window.addEventListener('focus',midnight);setInterval(midnight,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){midnight();updateClock();countHold()}});window.addEventListener('focus',midnight);setInterval(midnight,60000);
 window.addEventListener('storage',e=>{if(e.key==='plan.focus'){location.reload();return}if(e.key===KEY&&e.newValue)try{data=validate(JSON.parse(e.newValue));render()}catch{warn()}});
 try{let s=localStorage.getItem(KEY);if(s)data=validate(JSON.parse(s));}catch{blocked=true;warn()}
 render();
