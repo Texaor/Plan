@@ -6,8 +6,12 @@
 <meta name="theme-color" content="#103c38">
 <meta name="referrer" content="no-referrer">
 <title>Plan</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon-192.png">
 <script>
+const themeRoot=document.documentElement;
+function theme(dark){themeRoot.classList.toggle('dark',dark);document.querySelector('meta[name=theme-color]').content=dark?'#080d19':'#edf1fa'}
+try{theme(localStorage.getItem('plan.theme')!=='light')}catch{theme(true)}
+
 if(location.protocol!=='file:'){
  for(let [rel,href] of [['manifest','manifest.webmanifest'],['apple-touch-icon','icon-192.png']]){
  const l=document.createElement('link');l.rel=rel;l.href=href;document.head.append(l)}
@@ -42,6 +46,37 @@ dialog{width:min(465px,94%);border:0;padding:24px;border-radius:18px;color:var(-
 .warning{background:#fff1d4;color:#713b04;padding:12px;border-radius:12px;margin-bottom:10px}.tagbtn{color:#1b7258;background:#e8f5eb;border-color:transparent}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{width:94%}.panel{padding:17px}.hero{padding:24px;min-height:172px}.week{gap:6px}.days{gap:4px}.week>.ico{width:26px;border:none;background:none}.day{border-radius:11px}.brand{font-size:17px;gap:6px}.brand svg{width:34px}.tab{padding:9px}.tab svg{display:none}nav{height:64px;gap:4px}.links{gap:0}.item,.open{gap:10px}.tab,.btn{font-size:13px}.tile{width:40px;height:40px}.hero .flex{margin-top:18px}.track{width:98px}.hero:after{background:linear-gradient(90deg,#082c2bf2,#0b27273d 90%)}main{padding-top:15px}input,textarea,select{font-size:16px}.day b{font-size:16px}.day small{font-size:12px}.hero .tag{font-size:11px}.row{gap:6px}.brand span{display:none}.hero h1{max-width:85%}.panel h2{font-size:19px}.open strong{font-size:15px}.open small{font-size:12px}.toolbar{flex-wrap:wrap}.hero{border-radius:17px}.week{margin:13px 0}.navgear{width:35px}.day i{height:4px;width:4px}}
 @media(max-width:390px){.brand{font-size:15px}.brand svg{width:28px}.tab{padding:6px}.panel{padding:13px}.week{gap:2px}.hero{padding:19px}.navgear{width:30px}.hero .flex{font-size:13px}.day{padding:6px 0}.row .flex{gap:5px}.grid{gap:13px}}
+
+:root{--bg:#edf1fa;--ink:#141f38;--sub:#52627c;--green:#3851b6;--mint:#e0e8ff;--navy:#283a76;--line:#d6dded;--card:#fff;--field:#f4f7fd;--accent:#475ad1;--on:#fff;--glow:#c6d3ff65}
+:root.dark{color-scheme:dark;--bg:#080d19;--ink:#f2f5ff;--sub:#a5b2cc;--green:#88dff7;--mint:#193149;--navy:#253655;--line:#25334b;--card:#10192b;--field:#0b1323;--accent:#94aaff;--on:#09132a;--glow:#342b7433}
+body{background:radial-gradient(ellipse at 82% 0%,var(--glow),transparent 60%),var(--bg);min-height:100vh}
+header,.panel,dialog,.btn,.ico,.day{background:var(--card)}
+header{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px)}
+.brand{font-size:23px}.brand svg{color:var(--green);filter:drop-shadow(0 0 8px #73deff60)}
+.tab.active,.tagbtn,.tab:hover{background:var(--mint);color:var(--green)}
+input,select,textarea,.stat,.info,.energy button{color:var(--ink);background:var(--field);border-color:var(--line)}
+input,textarea,select{font-size:16px}
+.panel p{color:var(--sub)}.panel{box-shadow:0 8px 28px #00000009}
+.day.sel,.energy button.active,.primary,.done .check{background:linear-gradient(125deg,#93e6fc,#a2a6ff);color:#07172f;border-color:transparent}
+.day.sel small{color:#1c3150}.day.sel i{background:#354789}.day.has:not(.sel) i{background:var(--green)}
+.day:hover,.ico:hover,.btn:hover,.check:hover,.energy button:hover{border-color:var(--accent)}
+.check{border-color:var(--sub);width:31px;height:31px}.open>svg{color:var(--sub)}
+.dark .tile{color:var(--hue,#9ce1fa);background:color-mix(in srgb,currentColor 12%,transparent)}
+[data-arg=jp]{--hue:#ffae98}[data-arg=anki]{--hue:#bc9aff}[data-arg=sleep]{--hue:#92abff}[data-arg=math]{--hue:#ffcf82}[data-arg=gym]{--hue:#73ebce}
+.hero{background:#101b3a;min-height:222px;box-shadow:inset 0 0 0 1px #9bafff33}
+.hero:after{background:linear-gradient(90deg,#08132dfc,#111935bc 32%,transparent 75%)}
+.hero .tag{color:#adeaff;font-size:12px;letter-spacing:1.6px}
+.hero .flex{margin-top:8px;color:#d4dcf8}.hero .jump{margin-top:16px;color:white;background:#cad9ff15;border:1px solid #bfdfff42;max-width:64%;padding:8px 13px;border-radius:12px;display:flex;align-items:center;gap:6px;font-size:14px}
+.jump span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orbit{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:178px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#091330ee 40%,#0c163a88 60%,transparent 61%)}
+.orbit svg{position:absolute;width:100%;height:100%;filter:drop-shadow(0 0 5px #87edff88)}.orbit b{font-size:31px;letter-spacing:-1px}
+.textbtn{font-weight:600}.task .info>.btn{margin:4px 6px 4px 0}.task .info{overflow-wrap:anywhere}
+.chart7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px}.chart7 button{display:grid;gap:5px;justify-items:center;font-size:12px}.bar7{width:65%;height:67px;background:var(--field);border-radius:7px;display:flex;align-items:end;overflow:hidden}.bar7 i{width:100%;background:linear-gradient(#72e3fe,#847af5);border-radius:7px}
+.clock{padding:13px;background:var(--mint);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}.clock b{font-variant-numeric:tabular-nums}.clock .flex{flex-wrap:wrap}.clock small{color:var(--ink)}
+:focus-visible{outline-color:var(--accent)}button{touch-action:manipulation}dialog{border:1px solid var(--line)}dialog::backdrop{background:#020516ad}
+@media(max-width:760px){.hero{min-height:182px;padding:20px}.hero .tag{font-size:10px;letter-spacing:1px}.orbit{right:3%;width:min(31vw,145px)}.orbit b{font-size:22px}.hero .jump{font-size:13px;padding:7px 9px}.brand{font-size:18px}.navtools{gap:4px}.navtools .ico{width:34px;border:none;background:transparent}.hero:after{background:linear-gradient(90deg,#09132af7,transparent 110%)}.week{margin:14px 0}.item{min-height:76px}.navtools svg{width:19px}.open small{font-size:12px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.brand svg{display:none}.hero .tag{letter-spacing:0}.hero{padding:14px}.tab{font-size:12px}.two{grid-template-columns:1fr}}
+
 </style></head>
 <body>
 <header><nav class="wrap" id="nav"></nav></header>
@@ -51,7 +86,7 @@ dialog{width:min(465px,94%);border:0;padding:24px;border-radius:18px;color:var(-
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
- peak:'M2 19 11 4l5 8 2-3 5 10H2M7 11l4 2 3-4',chart:'M4 19V9M11 19V4M18 19v-7M2 21h20',calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15h1m5 0h1',
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',peak:'M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5ZM5 8a8 8 0 0 1 3-3m8 0a8 8 0 0 1 3 3m0 8a8 8 0 0 1-3 3m-8 0a8 8 0 0 1-3-3',chart:'M4 19V9M11 19V4M18 19v-7M2 21h20',calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15h1m5 0h1',
  gear:'M3 6h3m4 0h11M3 18h10m4 0h4M3 12h11m4 0h3M6 4v4h4V4ZM13 16v4h4v-4ZM14 10v4h4v-4Z',
  moon:'M20 15A9 9 0 0 1 9 3a9.2 9.2 0 1 0 11 12ZM17 4v5m-2.5-2.5h5',
  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14', cards:'M8 4h13v15H8ZM5 7l-3 1 3 14 10-2M12 9h5m-5 4h3',
@@ -80,25 +115,31 @@ function toast(t){clearTimeout(timer);$('notice').textContent=t;$('notice').hidd
 const D=k=>data.days[k]||{},write=k=>data.days[k]??={},W=k=>data.weeks[monday(k)]||{},M=k=>data.months[month(k)]||{};
 
 function safeURL(x){try{let u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+let cachedSky;
 function mountain(){
  const canvas=$('mountains');if(!canvas)return;
  const c=canvas.getContext('2d'),w=canvas.width=1800,h=canvas.height=400;
- let seed=60127,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- let sky=c.createLinearGradient(0,0,0,h);['#547e89','#b7cbbd','#fee2af','#efa276','#5d7473'].forEach((s,i)=>sky.addColorStop(i/4,s));c.fillStyle=sky;c.fillRect(0,0,w,h);
- const X=w*.744,Y=154;let glow=c.createRadialGradient(X,Y,32,X,Y,370);glow.addColorStop(0,'#ffde9de0');glow.addColorStop(1,'#ffbd7e00');c.fillStyle=glow;c.fillRect(0,0,w,h);
- c.fillStyle='#fff3c9';c.beginPath();c.arc(X,Y,58,0,Math.PI*2);c.fill();
+ if(cachedSky){c.drawImage(cachedSky,0,0);return}cachedSky=canvas;let seed=60127,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+
+let sky=c.createLinearGradient(0,0,0,h);['#080f2a','#24225d','#7855a9','#4487ac','#06122a'].forEach((s,i)=>sky.addColorStop(i/4,s));c.fillStyle=sky;c.fillRect(0,0,w,h);
+for(let i=0;i<w;i++){
+ let y=123+58*Math.sin(i/155)+18*Math.sin(i/64),g=c.createLinearGradient(0,y-170,0,y+65)
+ g.addColorStop(0,'#40fff000');g.addColorStop(.73,'#51f6ef55');g.addColorStop(1,'#4ad6fa00');c.fillStyle=g;c.globalAlpha=.5+rand()*.5;c.fillRect(i,0,1,h)
+}
+for(let i=0;i<1050;i++){let x=rand()*w,y=rand()*250,r=rand()**5*1.8+.45;c.globalAlpha=.3+rand()*.7;c.fillStyle='#e2fbff';c.fillRect(x,y,r,r);if(i%49===0){c.fillRect(x-5,y,11,1);c.fillRect(x,y-5,1,11)}}
+c.globalAlpha=1;
  function ridge(a,col,shade,trees=0){
  let ys=[];function split(x,y,X,Y){if(X-x<2){ys[x]=y;return}let mid=Math.floor((x+X)/2),m=(y+Y)/2+(rand()-.5)*Math.pow(X-x,.7)*1.35;split(x,y,mid,m);split(mid,m,X,Y)}
  for(let i=1;i<a.length;i++)split(...a[i-1],...a[i]);
  let gr=c.createLinearGradient(0,100,0,400);gr.addColorStop(0,col);gr.addColorStop(1,shade);c.fillStyle=gr;c.beginPath();c.moveTo(0,h);ys.forEach((y,x)=>c.lineTo(x,y));c.lineTo(w,h);c.fill();
  if(trees)for(let x=0;x<w;x+=2+Math.floor(rand()*4)){let y=ys[x]+4,t=rand()*trees+4;c.beginPath();c.moveTo(x-t*.19,y);c.lineTo(x,y-t);c.lineTo(x+t*.19,y);c.fill()}
  }
- ridge([[0,105],[450,70],[780,180],[1060,128],[1190,200],[1300,170],[1400,198],[1570,105],[1800,170]],'#70888b','#f8c89d');
- ridge([[0,60],[600,156],[790,60],[1080,210],[1120,178],[1340,247],[1570,166],[1700,70],[1800,145]],'#436674','#d5b897');
- ridge([[0,90],[810,237],[990,130],[1230,284],[1330,266],[1470,228],[1560,214],[1800,102]],'#285366','#8ba19a');
- ridge([[0,200],[850,146],[1130,282],[1300,310],[1550,270],[1800,165]],'#174b53','#548386',9);
- ridge([[0,200],[780,275],[950,240],[1190,334],[1410,374],[1550,330],[1800,268]],'#0a3b44','#23555a',19);
- ridge([[0,210],[660,200],[930,345],[1160,390],[1320,423],[1590,383],[1800,321]],'#082f34','#0d3033',37);
+ ridge([[0,105],[450,70],[780,180],[1060,128],[1190,200],[1300,170],[1400,198],[1570,105],[1800,170]],'#6159ae','#9795da');
+ ridge([[0,60],[600,156],[790,60],[1080,210],[1120,178],[1340,247],[1570,166],[1700,70],[1800,145]],'#323872','#697db8');
+ ridge([[0,90],[810,237],[990,130],[1230,284],[1330,266],[1470,228],[1560,214],[1800,102]],'#1b2f65','#376788');
+ ridge([[0,200],[850,146],[1130,282],[1300,310],[1550,270],[1800,165]],'#132247','#1d3b60',9);
+ ridge([[0,200],[780,275],[950,240],[1190,334],[1410,374],[1550,330],[1800,268]],'#0d1736','#101c39',19);
+ ridge([[0,210],[660,200],[930,345],[1160,390],[1320,423],[1590,383],[1800,321]],'#090f21','#0a152f',37);
  const img=c.getImageData(0,0,w,h);for(let i=0;i<img.data.length;i+=4){let n=(rand()-.5)*12;for(let j=0;j<3;j++)img.data[i+j]+=n}c.putImageData(img,0,0)
 }
 
@@ -143,14 +184,16 @@ function card(id){
  if(id==='review')details+=button('review','Gå til ukesjekk','btn small');
  if(extraIds.includes(id)&&!ok)details+='<div class="flow body">'+button('move','Flytt økt','btn small','calendar',id)+button('skip','Stå over denne uken','btn small','',id)+'</div>';
  if(!defs[id])details+=button('remove','Fjern oppgave','btn small','close',id);
- if(['jp','anki','math','chess'].includes(id))details+='<div class="body">'+field('Faktisk tidsbruk i minutter (valgfritt)','d.min_'+id,D(sel)['min_'+id],'number','min="0" max="1440"')+'</div>';
+ if(['jp','anki','math','chess'].includes(id))details+=(!session&&sel===today()?button('start','Start fokusøkt','btn small primary','',id):'')+'<div class="body">'+field('Faktisk tidsbruk i minutter (valgfritt)','d.min_'+id,D(sel)['min_'+id],'number','min="0" max="1440"')+'</div>';
  return '<article class="task '+(ok?'done':'')+'"><div class="item"><button class="open" data-act="expand" data-arg="'+id+'" aria-expanded="'+exp+'"><span class="tile" style="--tint:'+cfg[2]+';--tone:'+cfg[3]+'">'+icon(cfg[1])+'</span><span class="stretch"><strong>'+esc(title(id))+'</strong><small>'+esc(sub(id))+'</small></span>'+icon('down')+'</button><button data-act="tick" data-arg="'+id+'" class="check" role="checkbox" aria-label="'+esc(title(id))+'" aria-checked="'+ok+'">'+(ok?icon('tick'):'')+'</button></div>'+(exp?'<div class="info">'+details+'</div>':'')+'</article>'
 }
 function hero(){
  let num=progress(sel),all=tasks(sel).length;
  let t=date(shift(monday(sel),3)),wk=1+Math.round((date(monday(sel))-date(monday(key(new Date(t.getFullYear(),0,4,12)))))/604800000);
- return '<section class="hero"><canvas aria-hidden="true" id="mountains" style="object-fit:cover;object-position:67% center"></canvas><div class="tag">'+(sel===today()?'I dag':'Uke '+wk)+' &nbsp; / &nbsp; '+pretty(sel)+' '+date(sel).getFullYear()+'</div><h1>'+days[day(sel)]+'</h1><div class="flex"><div class="track"><i style="width:'+100*num/all+'%"></i></div>'+num+' av '+all+' fullført</div></section>'
+ return '<section class="hero"><canvas aria-hidden="true" id="mountains" style="object-fit:cover;object-position:67% center"></canvas><div class="tag">'+(sel===today()?'I dag':'Uke '+wk)+' &nbsp; / &nbsp; '+pretty(sel)+' '+date(sel).getFullYear()+'</div><h1>'+days[day(sel)]+'</h1><div class="flex">'+num+' av '+all+' fullført</div>'+jump()+'<div class="orbit"><svg viewBox="0 0 160 160" fill="none" aria-hidden="true"><g stroke="#a3e8ff" opacity=".7"><circle cx="80" cy="80" r="76" stroke-dasharray="1 5"/><path d="M80 5 155 80 80 155 5 80Z" stroke="#bbadff"/><circle cx="80" cy="80" r="67"/><path d="M80 0v18M0 80h18M80 142v18M142 80h18" stroke-width="2"/></g><circle cx="80" cy="80" r="56" stroke="#bfdcff36" stroke-width="6"/><circle cx="80" cy="80" r="56" stroke="#8dfafa" stroke-width="6" stroke-linecap="round" transform="rotate(-90 80 80)" pathLength="100" stroke-dasharray="'+100*num/all+' 100"/><path fill="#bcfaff" d="M80 33l2 9 9 2-9 2-2 9-2-9-9-2 9-2Z"/></svg><b>'+Math.round(100*num/all)+'%</b></div></section>'
 }
+function jump(){let id=tasks(sel).find(i=>!checked(sel,i));return id?button('jump','<span>Neste · '+esc(title(id))+'</span>'+icon('next'),'jump','',id):button('review','Alt fullført · Se oversikt','jump')}
+function bars(a){return '<div class="chart7">'+a.map((k,i)=>button('select','<span>'+progress(k)+'/'+tasks(k).length+'</span><span class="bar7"><i style="height:'+100*progress(k)/tasks(k).length+'%"></i></span><small>'+days[i].slice(0,3)+'</small>','','',k)).join('')+'</div>'}
 function weekBar(){return '<section class="week">'+ib('back','prev','Forrige uke')+'<div class="days">'+week(sel).map((k,i)=>'<button class="day '+(sel===k?'sel ':'')+(k===today()?'now ':'')+(progress(k)?'has':'')+'" aria-label="'+days[i]+' '+pretty(k)+'" aria-pressed="'+(k===sel)+'" data-act="select" data-arg="'+k+'"><small>'+days[i].slice(0,3)+'</small><b>'+date(k).getDate()+'</b><i></i></button>').join('')+'</div>'+ib('next','next','Neste uke')+'</section>'}
 function log(){
  let v=D(sel);return '<section class="panel log"><div class="row"><h2>Dagslogg</h2><span class="save" id="saved"></span></div><div class="two">'+field('Søvn i natt (t)','d.hours',v.hours,'number','min="0" max="24" step="0.1" inputmode="decimal" placeholder="Timer"')+field('Lys av i kveld','d.bed',v.bed,'time')+'</div><div class="field">Energi<div class="energy">'+[1,2,3,4,5].map(n=>'<button aria-pressed="'+(+v.energy===n)+'" class="'+(+v.energy===n?'active':'')+'" data-act="energy" data-arg="'+n+'">'+n+'</button>').join('')+'</div><div class="row"><small>Sliten</small><small>Full av energi</small></div></div>'+area('Notat','d.note',v.note,'Hva vil du huske fra dagen?')+'</section>'
@@ -179,15 +222,23 @@ function sum(keys){
 function review(){
  let w=W(sel),a=week(sel),m=M(sel),dates=Array.from({length:new Date(date(sel).getFullYear(),date(sel).getMonth()+1,0).getDate()},(_,i)=>shift(month(sel)+'-01',i));
  let hist=dates.filter(k=>progress(k)||D(k).note||D(k).hours||D(k).energy||D(k).bed).reverse();
- return '<div class="row toolbar"><h2>'+pretty(a[0])+' – '+pretty(a[6])+' '+date(a[6]).getFullYear()+'</h2><div class="flex">'+ib('back','prev','Forrige uke')+button('today','Denne uken','btn')+ib('next','next','Neste uke')+'</div></div><div class="grid between"><section class="panel stack"><h2>Uken i tall</h2><div>'+sum(a)+'</div></section><section class="panel form"><h2>Ukesjekk</h2>'+select('Repetisjonskø','w.queue',w.queue,['Mindre','Uendret','Større'])+select('Fikk du nok fritid?','w.free',w.free,['Ja','Delvis','Nei'])+area('Hva fungerte?','w.win',w.win)+area('Én endring til neste uke','w.adjust',w.adjust,'Vises under neste ukes fokus')+button('finish','Fullfør ukesjekk','btn primary','tick')+'</section></div><div class="grid"><section class="panel stack"><h2>'+cap(fmt(sel,{month:'long',year:'numeric'}))+'</h2><div>'+sum(dates)+'</div><h3>Historikk</h3><div>'+(hist.map(k=>'<button class="detail" data-act="select" data-arg="'+k+'">'+pretty(k)+' · '+progress(k)+' av '+tasks(k).length+' fullført<small>'+esc(D(k).note)+'</small></button>').join('')||'<small>Ingen registreringer denne måneden.</small>')+'</div></section><section class="panel form"><h2>Månedssjekk</h2>'+area('Sammenlignbart løft og kroppskontroll','m.lift',m.lift)+area('Matte, japansk og sjakk i praksis','m.learn',m.learn)+area('Hva tar du med til neste måned?','m.next',m.next)+'<span class="save" id="saved"></span></section></div>'
+ return '<div class="row toolbar"><h2>'+pretty(a[0])+' – '+pretty(a[6])+' '+date(a[6]).getFullYear()+'</h2><div class="flex">'+ib('back','prev','Forrige uke')+button('today','Denne uken','btn')+ib('next','next','Neste uke')+'</div></div><div class="grid between"><section class="panel stack"><h2>Uken i tall</h2>'+bars(a)+'<div>'+sum(a)+'</div></section><section class="panel form"><h2>Ukesjekk</h2>'+select('Repetisjonskø','w.queue',w.queue,['Mindre','Uendret','Større'])+select('Fikk du nok fritid?','w.free',w.free,['Ja','Delvis','Nei'])+area('Hva fungerte?','w.win',w.win)+area('Én endring til neste uke','w.adjust',w.adjust,'Vises under neste ukes fokus')+button('finish','Fullfør ukesjekk','btn primary','tick')+'</section></div><div class="grid"><section class="panel stack"><h2>'+cap(fmt(sel,{month:'long',year:'numeric'}))+'</h2><div>'+sum(dates)+'</div><h3>Historikk</h3><div>'+(hist.map(k=>'<button class="detail" data-act="select" data-arg="'+k+'">'+pretty(k)+' · '+progress(k)+' av '+tasks(k).length+' fullført<small>'+esc(D(k).note)+'</small></button>').join('')||'<small>Ingen registreringer denne måneden.</small>')+'</div></section><section class="panel form"><h2>Månedssjekk</h2>'+area('Sammenlignbart løft og kroppskontroll','m.lift',m.lift)+area('Matte, japansk og sjakk i praksis','m.learn',m.learn)+area('Hva tar du med til neste måned?','m.next',m.next)+'<span class="save" id="saved"></span></section></div>'
 }
 
 function settings(){
- return '<div class="grid"><section class="panel form"><h2>Innstillinger</h2>'+field('Lenke til din styrkeapp','s.url',data.settings.url,'url','placeholder="https://…"')+'<small>Lim inn adressen til appen du trener med. Den åpnes fra dagens styrkeøkt.</small><div class="two">'+field('Legg bort iPad','s.stop',data.settings.stop,'time')+field('Lys av','s.bed',data.settings.bed,'time')+'</div><small>Klokkeslett vises i planen. Appen sender ingen varsler.</small><span class="save" id="saved"></span>'+button('plan','Tilbake til planen','btn primary')+'</section><section class="panel form"><h2>Data og sikkerhetskopi</h2><p>Loggen lagres i denne nettleseren. Eksporter før du bytter enhet, flytter filen eller sletter nettleserdata.</p>'+button('export','Last ned sikkerhetskopi','btn primary')+button('import','Gjenopprett Peak Human','btn')+'<div class="divider"></div><h3>Styrkeplan v8</h3><p>Hent datoer markert som fullført i en JSON-eksport. Løft, vekt og notater blir igjen i styrkeappen.</p>'+button('strength','Importer treningsdager','btn','gym')+'<input hidden style="display:none" type="file" id="file" accept=".json,application/json"></section></div>'
+ return '<div class="grid"><section class="panel form"><h2>Innstillinger</h2>'+field('Lenke til din styrkeapp','s.url',data.settings.url,'url','placeholder="https://…"')+'<small>Lim inn adressen til appen du trener med. Den åpnes fra dagens styrkeøkt.</small><div class="two">'+field('Legg bort iPad','s.stop',data.settings.stop,'time')+field('Lys av','s.bed',data.settings.bed,'time')+'</div><small>Klokkeslett vises i planen. Appen sender ingen varsler.</small><span class="save" id="saved"></span>'+button('plan','Tilbake til planen','btn primary')+'</section><section class="panel form"><h2>Data og sikkerhetskopi</h2><p>Loggen lagres i denne nettleseren. Eksporter før du bytter enhet, flytter filen eller sletter nettleserdata.</p>'+button('export','Last ned sikkerhetskopi','btn primary')+button('import','Gjenopprett sikkerhetskopi','btn')+'<div class="divider"></div><h3>Styrkeplan v8</h3><p>Hent datoer markert som fullført i en JSON-eksport. Løft, vekt og notater blir igjen i styrkeappen.</p>'+button('strength','Importer treningsdager','btn','gym')+'<input hidden style="display:none" type="file" id="file" accept=".json,application/json"></section></div>'
 }
+
+let session=null
+try{let x=JSON.parse(localStorage.getItem('plan.focus'));if(x&&goodDate(x.k)&&['jp','anki','math','chess'].includes(x.id)&&Number.isFinite(x.start))session=x}catch{}
+function persist(){try{localStorage.setItem('plan.focus',JSON.stringify(session))}catch{toast('Klokken varer bare mens siden er åpen')}}
+function elapsed(){return Math.max(0,Math.floor((Date.now()-session.start)/1000))}
+function clock(){if(!session)return '';return '<aside class="clock"><div><small>'+title(session.id)+' · '+pretty(session.k)+'</small><b id="elapsed"></b></div><div class="flex">'+button('stop','Avslutt og logg','btn small primary')+button('discard','Forkast','btn small')+'</div></aside>'}
+function updateClock(){if(session&&$('elapsed')){let n=elapsed();$('elapsed').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}}
+setInterval(updateClock,1000)
 function render(){
- $('nav').innerHTML='<button class="brand" data-act="todayplan">'+icon('peak')+'<b>Plan</b></button><div class="links">'+button('plan','Plan','tab '+(tab==='plan'?'active':''),'calendar')+button('review','Oversikt','tab '+(tab==='review'?'active':''),'chart')+'</div><button class="ico navgear" aria-label="Innstillinger" data-act="settings">'+icon('gear')+'</button>';
- $('app').innerHTML=tab==='settings'?settings():tab==='review'?review():overview();mountain()
+ $('nav').innerHTML='<button class="brand" data-act="todayplan">'+icon('peak')+'<b>Plan</b></button><div class="links">'+button('plan','Dag','tab '+(tab==='plan'?'active':''),'calendar')+button('review','Oversikt','tab '+(tab==='review'?'active':''),'chart')+'</div><div class="flex navtools">'+ib('theme',themeRoot.classList.contains('dark')?'sun':'moon',themeRoot.classList.contains('dark')?'Lys modus':'Mørk modus')+'<button class="ico navgear" aria-label="Innstillinger" data-act="settings">'+icon('gear')+'</button></div>';
+ $('app').innerHTML=clock()+(tab==='settings'?settings():tab==='review'?review():overview());mountain();updateClock()
 }
 function validate(x){
  const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
@@ -256,6 +307,16 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  let {act:a,arg:v}=b.dataset,prev=opened;opened='';
  switch(a){
+ case 'theme':theme(!themeRoot.classList.contains('dark'));try{localStorage.setItem('plan.theme',themeRoot.classList.contains('dark')?'dark':'light')}catch{}opened=prev;break;
+ case 'jump':opened=v;render();document.querySelector('.open[aria-expanded=true]')?.scrollIntoView({block:'center'});return;
+ case 'start':session={k:sel,id:v,start:Date.now()};persist();window.scrollTo(0,0);break;
+ case 'discard':if(!confirm('Forkaste fokusøkten uten å logge tiden?'))return;session=null;persist();break;
+ case 'stop':{if(!session)return;let n=Math.round(elapsed()/60),k=session.k,p='min_'+session.id,total=Number(D(k)[p]||0)+n;
+ if(!confirm('Legge til '+n+' min på '+title(session.id)+' den '+pretty(k)+'?'))return;
+ if(total>1440){toast('For lang økt. Før tiden manuelt.');return}
+ if(n){write(k)[p]=String(total);save();if($('err').textContent)return}
+ session=null;persist();toast(n?n+' min lagt til':'Avsluttet uten å legge til tid');break}
+
  case 'tick':toggle(sel,v,!checked(sel,v));save();break;
  case 'expand':opened=prev===v?'':v;break;
  case 'energy':write(sel).energy=+D(sel).energy===+v?'':v;save();break;
@@ -279,7 +340,7 @@ document.addEventListener('click',e=>{
 });
 let last=today();function midnight(){if(last!==today()&&!popup.open&&!document.activeElement.matches('input,textarea,select')){if(sel===last)sel=today();last=today();render()}}
 window.addEventListener('focus',midnight);setInterval(midnight,60000);
-window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)try{data=validate(JSON.parse(e.newValue));render()}catch{warn()}});
+window.addEventListener('storage',e=>{if(e.key==='plan.focus'){location.reload();return}if(e.key===KEY&&e.newValue)try{data=validate(JSON.parse(e.newValue));render()}catch{warn()}});
 try{let s=localStorage.getItem(KEY);if(s)data=validate(JSON.parse(s));}catch{blocked=true;warn()}
 render();
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>toast('Frakoblet bruk er utilgjengelig'));
